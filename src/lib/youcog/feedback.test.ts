@@ -9,7 +9,7 @@ import { FEEDBACK_REWARD_YOUCOG } from "../../constants/feedback";
 
 const GOOD = {
   q1: "Farcaster",
-  q2: ["Faucet", "Listen boost"],
+  q2: ["Faucet", "Theme song"],
   q3: "Free YOUCOG and private research",
   q4: 5,
   q5: FEEDBACK_NA,

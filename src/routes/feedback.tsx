@@ -122,7 +122,7 @@ function FeedbackPage() {
           <h1 className="font-spooky text-3xl tracking-wide text-ink">Share feedback</h1>
           <p className="mt-1 text-base leading-relaxed text-mist">
             10 quick questions, about 3 minutes, to help decide what gets built. As a thank-you, a one-time YOUCOG gift may be
-            sent from the faucet while supplies last. It is a giveaway, not payment. YOUCOG has no promised value.
+            sent from the faucet while supplies last. YOUCOG has no promised value.
           </p>
         </div>
         <Link to="/" className="press shrink-0 rounded-seal border border-line px-3 py-2 text-sm">
