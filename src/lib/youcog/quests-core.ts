@@ -19,7 +19,6 @@ export const QUESTS: Quest[] = [
   { id: "streak30", saves: true, name: "Claim 30 days in a row", reward: "trail-flame", rewardName: "Flame Trail", source: "real", goal: 30, value: (s) => s.longestStreak },
   { id: "claims10", saves: true, name: "Make 10 claims total", reward: "prop-coffee", rewardName: "Coffee", source: "real", goal: 10, value: (s) => s.totalClaims },
   { id: "ycurv10", name: "Hold 10+ YCURV", reward: "fedora-gold", rewardName: "Gold Fedora", source: "real", goal: 10, note: "Not earnable yet: needs a verified hold check", value: (s) => s.ycurv },
-  { id: "ycurvbuy", name: "First YCURV curve buy", reward: "trail-coins", rewardName: "Coin Trail", source: "real", goal: 1, note: "Not earnable yet: needs a verified buy check", value: (s) => (s.ycurv > 0 ? 1 : 0) },
   { id: "bridge", name: "Bridge YOUCOG once (future)", reward: "aura-base", rewardName: "Base Halo", source: "sim", goal: 1, value: () => 0 },
   { id: "medals5", name: "Collect 5 medals", reward: "trail-code", rewardName: "Code Trail", source: "sim", goal: 5, value: () => 0 },
   { id: "medals15", name: "Collect 15 medals", reward: "prop-wand", rewardName: "Magic Wand", source: "sim", goal: 15, value: () => 0 },

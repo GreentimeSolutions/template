@@ -1,14 +1,14 @@
 /** Server-side YCURV hold check for the faucet holder bonus (reads Base; fails closed). */
 import { parseAbi, parseUnits } from "viem";
 import { YCURV } from "@/constants/curve";
-import { YCURV_BONUS_HOLD_HOURS, YCURV_BONUS_MIN } from "@/constants/ycurv-bonus";
+import { YCURV_BONUS_ENABLED, YCURV_BONUS_HOLD_HOURS, YCURV_BONUS_MIN } from "@/constants/ycurv-bonus";
 import { pastBalanceReader, type Pub } from "@/lib/youcog/save-bonus-chain";
 import { holdsYcurv } from "@/lib/youcog/ycurv-bonus-core";
 
 const ERC20 = parseAbi(["function balanceOf(address owner) view returns (uint256)"]);
 
 export function ycurvBonusOn(): boolean {
-  return process.env.YCURV_BONUS_ON?.trim() === "1";
+  return YCURV_BONUS_ENABLED && process.env.YCURV_BONUS_ON?.trim() === "1";
 }
 
 type Reader = { readContract: (a: never) => Promise<unknown>; getBlock: Pub["getBlock"] };

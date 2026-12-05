@@ -8,6 +8,11 @@
  *
  * Off unless the server env var YCURV_BONUS_ON is "1".
  */
+/**
+ * Compliance fix 2026-12-05: the YCURV holder extra is hard-off (ignores the YCURV_BONUS_ON env var)
+ * until a lawyer reviews it.
+ */
+export const YCURV_BONUS_ENABLED = false;
 export const YCURV_BONUS_RATE = 0.25;
 export const YCURV_BONUS_RATE_LABEL = "25%";
 /** Minimum YCURV held (whole tokens). ~10 YCURV cost ~1,300 YOUCOG on the curve on 2026-10-30. */

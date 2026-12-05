@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Pause, Play, Sparkles } from "lucide-react";
-import { LISTEN_BONUS_AMOUNT, LISTEN_TRACK_TITLE, SOUNDCLOUD_TRACK_URL } from "@/constants/listen";
+import { LISTEN_BONUS_AMOUNT, LISTEN_BONUS_ENABLED, LISTEN_TRACK_TITLE, SOUNDCLOUD_TRACK_URL } from "@/constants/listen";
 import {
   beginLocalListen,
   ensureLocalBridge,
@@ -94,8 +94,34 @@ function fmt(sec: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** Faucet-card block: listen to the whole theme to boost today's claim. */
+/** Plain theme-song player. No tracking, no server calls, no faucet effect. */
+function ThemePlayer() {
+  const src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(SOUNDCLOUD_TRACK_URL)}&color=%237c3aed&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=true`;
+  return (
+    <div className="listen-boost" data-tip-target="listen">
+      <p className="text-sm leading-relaxed text-ink">
+        Play the <span className="font-medium text-violet-200">{LISTEN_TRACK_TITLE}</span>. It does not change today&apos;s faucet gift.
+      </p>
+      <div className="mt-2">
+        <iframe
+          title={`${LISTEN_TRACK_TITLE} on SoundCloud`}
+          src={src}
+          allow="autoplay; encrypted-media"
+          loading="lazy"
+          className="h-[166px] w-full rounded-seal border-0"
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Faucet-card block. The listen gift is off (compliance fix 2026-12-05); only the song player shows. */
 export function ListenBoost({ ready }: { ready: boolean }) {
+  return LISTEN_BONUS_ENABLED ? <ListenBoostLive ready={ready} /> : SOUNDCLOUD_TRACK_URL ? <ThemePlayer /> : null;
+}
+
+/** Listen-to-boost flow (kept for after a lawyer review; see LISTEN_BONUS_ENABLED). */
+function ListenBoostLive({ ready }: { ready: boolean }) {
   const listen = useListen();
   const music = useSoundtrack();
   useEffect(() => ensureLocalBridge(), []);

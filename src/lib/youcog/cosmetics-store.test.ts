@@ -25,7 +25,7 @@ test("simulated buy deducts price and blocks repeats / low balance", () => {
 
 import { QUESTS, QUEST_FOR_ITEM, longestRun, progress, EMPTY_SIGNALS } from "./quests-core";
 test("18 quests and every quest-only item has one", () => {
-  assert.equal(QUESTS.length, 18);
+  assert.equal(QUESTS.length, 17);
   for (const id of ["shades-red", "aura-base", "trail-code", "skin-glitch", "prop-wand", "prop-laptop"]) assert.ok(QUEST_FOR_ITEM[id], id);
   for (const q of QUESTS) assert.ok(STORE_ITEMS.find((i) => i.id === q.reward), q.reward);
 });

@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LISTEN_BONUS_ENABLED } from "@/constants/listen";
 import { allowListen, listenJson, readJson, resolveListenIdentity } from "@/lib/youcog/listen-identity.server";
 
 export const Route = createFileRoute("/api/listen/start")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        if (!LISTEN_BONUS_ENABLED) return listenJson(410, { ok: false, reason: "The listen boost has ended." });
         const body = await readJson(request);
         const who = await resolveListenIdentity(request, body.address);
         if (!who.ok) return listenJson(who.status, { ok: false, reason: who.reason });

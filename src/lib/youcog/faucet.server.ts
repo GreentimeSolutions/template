@@ -15,7 +15,7 @@ import {
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { dbSource, getSql } from "@/lib/db";
-import { LISTEN_BONUS_AMOUNT, LISTEN_MIN_FAUCET_BALANCE } from "@/constants/listen";
+import { LISTEN_BONUS_AMOUNT, LISTEN_BONUS_ENABLED, LISTEN_MIN_FAUCET_BALANCE } from "@/constants/listen";
 import { listenIdentity, pickClaimAmount } from "@/lib/youcog/listen-core";
 import { FAUCET_AMOUNTS, FAUCET_DAILY_CAP_DEFAULT, FAUCET_PICK_MESSAGE, normalizeClaimAmount } from "@/constants/faucet";
 import { dailyBudgetYoucogFromPrice, lastCachedPrice, quoteFaucetClaim } from "@/lib/youcog/youcog-price.server";
@@ -200,7 +200,7 @@ export async function claimFromFaucet(input: {
 
   // Listen bonus: a server-verified full listen today (same identity) upgrades the claim.
   const identity = listenIdentity(fid ? { fid } : { address });
-  const bonusListenId = identity ? await findBonusListen(sql, identity).catch(() => null) : null;
+  const bonusListenId = LISTEN_BONUS_ENABLED && identity ? await findBonusListen(sql, identity).catch(() => null) : null;
   let bonus = false;
 
   // Balance checks before reserving a slot.

@@ -5,6 +5,12 @@
  * trusts this duration, never the client.
  */
 
+/**
+ * Compliance fix 2026-12-05: the 100,000 YOUCOG gift for finishing the song is turned off (a lawyer must review
+ * any token gift for a listen first). The song stays. Flip back to true only after that review.
+ */
+export const LISTEN_BONUS_ENABLED = false;
+
 /** Claim amount after a verified full listen (flat; the streak multiplier is not applied on top). */
 export const LISTEN_BONUS_AMOUNT = 100_000;
 

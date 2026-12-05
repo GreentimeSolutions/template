@@ -10,12 +10,10 @@ import { markListenUsed, setListenIdentity, useListen } from "@/lib/youcog/liste
 import { LISTEN_BONUS_AMOUNT } from "@/constants/listen";
 import { FAUCET_CLAIM_FALLBACK_YOUCOG } from "@/constants/faucet";
 import { forgeClaimEnabled, forgeClaimResolve, forgeClaimStart } from "@/lib/youcog/forge-claim";
-import { SaveBonus } from "@/components/youcog/save-bonus";
 import { STREAK_BONUS_EVERY } from "@/lib/youcog/streak-core";
 import { lastKnownStreak, rememberStreak, streakFlamesEnabled, streakLevelUp, streakTransition } from "@/lib/youcog/streak-flames";
 import { StreakCounter } from "@/components/youcog/streak-counter";
 import { StreakTimelineButton } from "@/components/youcog/streak-timeline";
-import { YCURV_BONUS_CAP, YCURV_BONUS_HOLD_HOURS, YCURV_BONUS_MIN, YCURV_BONUS_RATE_LABEL } from "@/constants/ycurv-bonus";
 
 type Msg = { kind: "ok" | "err"; text: string; url?: string; amount?: number; streak?: number; boosted?: boolean; multiplier?: number; streakBonus?: boolean };
 type Streak = { streak: number; claimedToday: boolean; nextStreak: number; nextMultiplier: number; nextIsBonusDay?: boolean; claimAmount?: number };
@@ -205,16 +203,11 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
         Streak bonus: claim on consecutive UTC days for 1.25x from day 3 and 1.5x from day 7. Every {STREAK_BONUS_EVERY}th day in a row
         (day 7, 14, 21…) you can claim 3x YOUCOG. Missing a day resets.
       </p>
-      {import.meta.env.VITE_YCURV_BONUS_ON === "1" ? (
-        <p data-testid="ycurv-bonus-note" className="mt-2 text-xs leading-relaxed text-mist">
-          YCURV holder extra: if the address you claim to has held at least {YCURV_BONUS_MIN} YCURV on Base for the past {YCURV_BONUS_HOLD_HOURS} hours,
-          your daily claim includes an extra {YCURV_BONUS_RATE_LABEL} of the amount you pick (up to {YCURV_BONUS_CAP.toLocaleString("en-US")} YOUCOG). It adds on top of
-          the streak bonus. Not paid on listen-boost claims. While supplies last; YCURV and YOUCOG have no promised value.
-        </p>
-      ) : null}
+      <p className="mt-2 text-xs leading-relaxed text-mist">
+        The daily faucet is a giveaway while supplies last. It does not pay extra for holding YCURV. YOUCOG has no promised value.
+      </p>
       {streak && (streak.streak > 0 || streak.nextStreak > 0) ? <StreakCounter streak={streak} flameKey={fc ? "fc" : recipient} /> : null}
       {fc ? <StreakTimelineButton flameKey="fc" refreshKey={claims} /> : null}
-      {visible ? <SaveBonus fc={fc} address={recipient} refreshKey={claims} /> : null}
     </>
   );
 
@@ -350,7 +343,7 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
       ) : null}
       {compact ? (
         <details className="mt-3 text-sm text-mist">
-          <summary className="featured-faucet-extras cursor-pointer font-medium text-ink">Streak, listen boost, and extras</summary>
+          <summary className="featured-faucet-extras cursor-pointer font-medium text-ink">Streak and extras</summary>
           <div className="mt-2">
             <div className="mb-2 flex items-center justify-between gap-2">
               <BuyYoucogButton label="Buy YOUCOG" className="inline-flex h-8 items-center justify-center rounded-seal border border-line px-3 text-xs font-medium text-ink" />

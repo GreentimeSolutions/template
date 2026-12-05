@@ -6,6 +6,11 @@
  * Off until the env var SAVE_BONUS_SINCE (an ISO time) is set. Only claims made
  * at or after that time qualify, so turning it on never back-pays old claims.
  */
+/**
+ * Compliance fix 2026-12-05: the holding bonus is off in the app and its API until a lawyer reviews it.
+ * No copy, no collect button. (Existing database rows are untouched.)
+ */
+export const SAVE_BONUS_ENABLED = false;
 export const SAVE_BONUS_RATE = 0.1;
 export const SAVE_BONUS_RATE_LABEL = "10%";
 export const SAVE_BONUS_HOLD_DAYS = 7;

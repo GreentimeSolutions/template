@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getAddress, isAddress } from "viem";
 import { fidFromRequest } from "./streak";
+import { SAVE_BONUS_ENABLED } from "@/constants/save-bonus";
 
 const json = (status: number, body: unknown) =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/api/save-bonus")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        if (!SAVE_BONUS_ENABLED) return json(200, { open: false });
         const w = await who(request, new URL(request.url).searchParams.get("address"));
         if (!w) return json(200, { open: false });
         try {
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/api/save-bonus")({
         }
       },
       POST: async ({ request }) => {
+        if (!SAVE_BONUS_ENABLED) return json(410, { ok: false, reason: "The save bonus is not offered." });
         let body: { address?: unknown } = {};
         try {
           body = (await request.json()) as { address?: unknown };
