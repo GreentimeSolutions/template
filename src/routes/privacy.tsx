@@ -25,7 +25,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="November 9, 2026">
+    <LegalPage title="Privacy" updated="December 5, 2026">
       <p className="text-ink">
         Short version: we keep the little we need to run the faucet fairly, we never sell it, and your research sessions
         are yours to burn.
@@ -35,12 +35,12 @@ function PrivacyPage() {
           <li><span className="text-ink">Wallet address</span> you claim to, verify, or tip from.</li>
           <li><span className="text-ink">Farcaster ID (fid)</span> when you use the Mini App, so each account claims once a day.</li>
           <li><span className="text-ink">Claim records:</span> day, amount, streak, and the Base transaction hash (also for the ended RCST quote-cast claims).</li>
-          <li><span className="text-ink">Save bonus records:</span> which claim it was for, the wallet's public YOUCOG balance on Base when you tapped and at points during the 7 days, the amount, and the transaction hash.</li>
+          <li><span className="text-ink">Save bonus records (no longer collected):</span> the save bonus is no longer offered. Older records of which claim it was for, the wallet's public YOUCOG balance on Base, the amount, and the transaction hash may still be stored. New ones are not collected.</li>
           <li><span className="text-ink">Listen sessions</span> for the soundtrack boost: start and finish times, linked to your fid or address.</li>
           <li><span className="text-ink">Feedback survey answers</span> if you fill it out, linked to your fid or address so the YOUCOG thank-you gift is sent only once per person. We read them to improve the app.</li>
           <li><span className="text-ink">IP address,</span> stored only as a salted hash, used for rate limits and one-claim-per-day checks.</li>
           <li><span className="text-ink">Tips and holder checks:</span> the on-chain transaction or signed message that proves them.</li>
-          <li><span className="text-ink">Anonymous tips:</span> the sender's fid, the recipient's username, fid and verified address, the amount, gift points earned, and (when a tip is actually sent) the Base transaction hash. The public /recast post does not name the sender. Tips are paid from the app wallet, so the sender isn't shown on the transfer, but timing can still be correlated.</li>
+          <li><span className="text-ink">Anonymous tips:</span> the sender's fid, the recipient's username, fid and verified address, the amount, and (when a tip is actually sent) the Base transaction hash. The public /recast post does not name the sender. Tips are paid from the app wallet, so the sender isn't shown on the transfer, but timing can still be correlated. Tips do not earn a later reward. Gift points from tips may still be stored.</li>
         </ul>
       </LegalSection>
       <LegalSection title="What we don't do">
