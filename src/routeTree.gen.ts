@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CurveRouteImport } from './routes/curve'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as GhostCardRouteImport } from './routes/ghost-card'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PlayRouteImport } from './routes/play'
@@ -70,6 +71,11 @@ const CurveRoute = CurveRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GhostCardRoute = GhostCardRouteImport.update({
+  id: '/ghost-card',
+  path: '/ghost-card',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -298,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/curve': typeof CurveRoute
   '/feedback': typeof FeedbackRoute
+  '/ghost-card': typeof GhostCardRoute
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
   '/play': typeof PlayRoute
@@ -347,6 +354,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/curve': typeof CurveRoute
   '/feedback': typeof FeedbackRoute
+  '/ghost-card': typeof GhostCardRoute
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
   '/play': typeof PlayRoute
@@ -397,6 +405,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/curve': typeof CurveRoute
   '/feedback': typeof FeedbackRoute
+  '/ghost-card': typeof GhostCardRoute
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
   '/play': typeof PlayRoute
@@ -448,6 +457,7 @@ export interface FileRouteTypes {
     | '/'
     | '/curve'
     | '/feedback'
+    | '/ghost-card'
     | '/lab'
     | '/map'
     | '/play'
@@ -497,6 +507,7 @@ export interface FileRouteTypes {
     | '/'
     | '/curve'
     | '/feedback'
+    | '/ghost-card'
     | '/lab'
     | '/map'
     | '/play'
@@ -546,6 +557,7 @@ export interface FileRouteTypes {
     | '/'
     | '/curve'
     | '/feedback'
+    | '/ghost-card'
     | '/lab'
     | '/map'
     | '/play'
@@ -596,6 +608,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CurveRoute: typeof CurveRoute
   FeedbackRoute: typeof FeedbackRoute
+  GhostCardRoute: typeof GhostCardRoute
   LabRoute: typeof LabRoute
   MapRoute: typeof MapRoute
   PlayRoute: typeof PlayRoute
@@ -663,6 +676,13 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ghost-card': {
+      id: '/ghost-card'
+      path: '/ghost-card'
+      fullPath: '/ghost-card'
+      preLoaderRoute: typeof GhostCardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -980,6 +1000,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CurveRoute: CurveRoute,
   FeedbackRoute: FeedbackRoute,
+  GhostCardRoute: GhostCardRoute,
   LabRoute: LabRoute,
   MapRoute: MapRoute,
   PlayRoute: PlayRoute,

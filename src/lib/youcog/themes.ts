@@ -2,11 +2,17 @@
 import { useEffect, useState } from "react";
 
 /**
- * Seasonal Thanksgiving look. Flip this to false after the holiday to drop the
- * festive default, hide the picker option, and fall back to Ghost. A visitor can
- * also switch to another Look at any time; that choice is still saved.
+ * Seasonal Thanksgiving look. Kept in the code for the Look picker when this
+ * is true, but it is no longer the default after the holiday.
  */
-export const THANKSGIVING_THEME_ON = true;
+export const THANKSGIVING_THEME_ON = false;
+
+/**
+ * Seasonal Happy Holidays look. Uses and extends the Winter visual. Flip this
+ * to false after the holidays to drop the festive default and greeting; the
+ * Winter look stays in the picker without a greeting.
+ */
+export const HOLIDAYS_THEME_ON = true;
 
 export type ThemeId = "ghost" | "thanksgiving" | "autumn" | "winter" | "spring" | "summer";
 
@@ -33,9 +39,18 @@ const THANKSGIVING_THEME: ThemeDef = {
   greeting: "Happy Thanksgiving",
 };
 
-export const THEMES: ThemeDef[] = THANKSGIVING_THEME_ON
-  ? [CORE_THEMES[0], THANKSGIVING_THEME, ...CORE_THEMES.slice(1)]
-  : CORE_THEMES;
+function seasonalThemes(): ThemeDef[] {
+  const themes = CORE_THEMES.map((t) =>
+    t.id === "winter" && HOLIDAYS_THEME_ON
+      ? { ...t, label: "Holidays", greeting: "Happy Holidays" }
+      : t,
+  );
+  return THANKSGIVING_THEME_ON
+    ? [themes[0], THANKSGIVING_THEME, ...themes.slice(1)]
+    : themes;
+}
+
+export const THEMES: ThemeDef[] = seasonalThemes();
 
 export function themeDef(id: ThemeId): ThemeDef | undefined {
   return THEMES.find((t) => t.id === id);
@@ -48,14 +63,28 @@ export function themeGreeting(id: ThemeId): string | null {
 
 export const THEME_KEY = "youcog:theme";
 const EVT = "youcog:theme";
-export const DEFAULT_THEME: ThemeId = THANKSGIVING_THEME_ON ? "thanksgiving" : "ghost";
+export const DEFAULT_THEME: ThemeId = HOLIDAYS_THEME_ON
+  ? "winter"
+  : THANKSGIVING_THEME_ON
+    ? "thanksgiving"
+    : "ghost";
 
 export const isTheme = (v: unknown): v is ThemeId => THEMES.some((t) => t.id === v);
+
+/** Map a stored look to one the current season still offers. */
+export function resolveTheme(v: unknown): ThemeId {
+  if (v === "thanksgiving" && !THANKSGIVING_THEME_ON) return DEFAULT_THEME;
+  return isTheme(v) ? v : DEFAULT_THEME;
+}
 
 export function readTheme(): ThemeId {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return isTheme(v) ? v : DEFAULT_THEME;
+    const next = resolveTheme(v);
+    if (v && v !== next) {
+      try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
+    }
+    return next;
   } catch {
     return DEFAULT_THEME;
   }

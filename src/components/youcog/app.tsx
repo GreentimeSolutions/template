@@ -24,6 +24,7 @@ import {
   HauntedBackdrop,
   JackOLantern,
   PilgrimHat,
+  SnowCap,
   burnStatic,
 } from "@/components/youcog/halloween";
 import { TapEggs } from "@/components/youcog/tap-eggs";
@@ -91,6 +92,8 @@ function SealMark({ vanishing = false }: { vanishing?: boolean }) {
     </svg>
     {theme === "thanksgiving" ? (
       <PilgrimHat className="jack pilgrim-hat" />
+    ) : theme === "winter" ? (
+      <SnowCap className="jack snow-cap" />
     ) : (
       <JackOLantern className="jack" />
     )}

@@ -122,6 +122,7 @@ export function HauntedBackdrop() {
         <div className="haunt-fog-layer haunt-fog-layer-2" />
       </div>
       {theme === "thanksgiving" ? <ThanksgivingLeaves /> : null}
+      {theme === "winter" ? <HolidaySnow /> : null}
     </div>
   );
 }
@@ -162,6 +163,51 @@ function ThanksgivingLeaves() {
           }}
         >
           <ThanksgivingLeaf color={leaf.color} />
+        </span>
+      ))}
+    </>
+  );
+}
+
+
+const SNOWFLAKES = [
+  { left: "5%", delay: "0s", dur: "22s", size: 10, drift: 14 },
+  { left: "18%", delay: "-6s", dur: "26s", size: 7, drift: -10 },
+  { left: "32%", delay: "-12s", dur: "24s", size: 12, drift: 8 },
+  { left: "47%", delay: "-3s", dur: "28s", size: 8, drift: -16 },
+  { left: "61%", delay: "-15s", dur: "23s", size: 11, drift: 12 },
+  { left: "74%", delay: "-8s", dur: "27s", size: 7, drift: -8 },
+  { left: "86%", delay: "-18s", dur: "25s", size: 13, drift: 10 },
+  { left: "95%", delay: "-10s", dur: "21s", size: 8, drift: -12 },
+];
+
+function Snowflake() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-full" aria-hidden="true">
+      <g fill="none" stroke="#e8f6ff" strokeWidth="1.15" strokeLinecap="round">
+        <path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" />
+      </g>
+    </svg>
+  );
+}
+
+function HolidaySnow() {
+  return (
+    <>
+      {SNOWFLAKES.map((flake, i) => (
+        <span
+          key={i}
+          className="holiday-snow"
+          style={{
+            left: flake.left,
+            width: flake.size,
+            height: flake.size,
+            animationDuration: flake.dur,
+            animationDelay: flake.delay,
+            ["--snow-drift" as string]: `${flake.drift}px`,
+          }}
+        >
+          <Snowflake />
         </span>
       ))}
     </>
@@ -285,6 +331,23 @@ export function JackOLantern({ className }: { className?: string }) {
         className="jack-glow"
         fill="#fde047"
       />
+    </svg>
+  );
+}
+
+
+/** Soft snow cap for the header ghost during the Happy Holidays look. */
+export function SnowCap({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <ellipse cx="12" cy="16.6" rx="10.2" ry="2.4" fill="#e8f6ff" opacity="0.55" />
+      <path
+        d="M4.2 16.2c1.2-3.4 3.2-6.2 7.8-7.4 4.6 1.2 6.6 4 7.8 7.4-1.6-1-3.4-1.6-7.8-1.6s-6.2.6-7.8 1.6z"
+        fill="#f5fbff"
+      />
+      <circle cx="8.2" cy="14.2" r="1.15" fill="#ffffff" />
+      <circle cx="12" cy="13.1" r="1.35" fill="#ffffff" />
+      <circle cx="15.6" cy="14.4" r="1.1" fill="#ffffff" />
     </svg>
   );
 }

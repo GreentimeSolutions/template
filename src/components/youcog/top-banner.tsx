@@ -4,7 +4,9 @@ import { themeGreeting, useTheme } from "@/lib/youcog/themes";
 /** Small animated spy ghost (same shapes as public/favicon.svg). */
 function BannerGhost() {
   const pfp = useGhostPfp();
-  const thanksgiving = useTheme() === "thanksgiving";
+  const theme = useTheme();
+  const thanksgiving = theme === "thanksgiving";
+  const holidays = theme === "winter";
   return (
     <span className="banner-ghost" aria-hidden="true">
       {pfp ? (
@@ -30,6 +32,14 @@ function BannerGhost() {
               <rect x="10.4" y="8.3" width="11.2" height="2" fill="#7f1d1d" />
               <rect x="14.1" y="7.8" width="3.8" height="2.9" fill="#eab308" />
               <rect x="14.9" y="8.4" width="2.2" height="1.7" fill="#7f1d1d" />
+            </g>
+          ) : holidays ? (
+            <g className="banner-ghost-hat">
+              <ellipse cx="16" cy="11.4" rx="11" ry="2.1" fill="#cfe9ff" opacity="0.55" />
+              <path fill="#f5fbff" d="M7.2 11.6c1.1-4.2 3.2-6.4 8.8-6.8 5.6.4 7.7 2.6 8.8 6.8-1.8-1.2-4.2-1.8-8.8-1.8s-7 .6-8.8 1.8z" />
+              <circle cx="11.2" cy="9.4" r="1.3" fill="#ffffff" />
+              <circle cx="16" cy="8.2" r="1.55" fill="#ffffff" />
+              <circle cx="20.4" cy="9.6" r="1.2" fill="#ffffff" />
             </g>
           ) : (
             <g className="banner-ghost-hat">

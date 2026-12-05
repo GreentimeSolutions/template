@@ -654,6 +654,15 @@ export function GhostStage({ compact: small = false }: { compact?: boolean }) {
           </button>
           <button
             type="button"
+            data-testid="ghost-card-cta"
+            aria-label="Open Ghost Card"
+            className="ghost-card-cta press"
+            onClick={() => { location.href = "/ghost-card"; }}
+          >
+            <span className="ghost-card-cta-text">GHOST CARD</span>
+          </button>
+          <button
+            type="button"
             data-testid="zombie-lab-cta"
             aria-label="Open Zombie Lab"
             className="zombie-lab-cta press"

@@ -109,6 +109,7 @@
 
   .grid-tile.press,
   .ghost-lab-cta.press,
+  .ghost-card-cta.press,
   .zombie-lab-cta.press {
     transition-property: transform, opacity, background-color, color, filter;
   }
@@ -480,6 +481,7 @@
   .grid-tile,
   .home-ycurv-card,
   .ghost-lab-cta,
+  .ghost-card-cta,
   .zombie-lab-cta {
     animation: none;
   }
@@ -992,6 +994,7 @@
 }
 
 .ghost-lab-cta,
+.ghost-card-cta,
 .zombie-lab-cta {
   display: inline-flex;
   min-height: 2.75rem;
@@ -1016,6 +1019,7 @@
 }
 
 .ghost-lab-cta-text,
+.ghost-card-cta-text,
 .zombie-lab-cta-text {
   display: inline-block;
   background-size: 220% 100%;
@@ -1039,6 +1043,28 @@
   );
 }
 
+.ghost-card-cta {
+  border: 1px solid rgb(186 230 253 / 0.95);
+  background: #0c4a6e;
+  box-shadow: 0 0 14px rgb(125 211 252 / 0.7), 0 6px 14px rgb(12 74 110 / 0.4);
+  color: #e0f2fe;
+  animation: ghost-card-pill-glow 2.8s ease-in-out infinite;
+  animation-delay: 0.18s;
+}
+
+.ghost-card-cta-text {
+  /* Icy white/blue sweep to match the frosty holiday look. */
+  background-image: linear-gradient(
+    90deg,
+    #bae6fd 0%,
+    #7dd3fc 36%,
+    #f0f9ff 50%,
+    #7dd3fc 64%,
+    #bae6fd 100%
+  );
+  animation-delay: 0.18s;
+}
+
 .ghost-lab-pencil-btn {
   display: grid;
   width: 2.75rem;
@@ -1052,14 +1078,21 @@
   box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
 }
 
-/* Ghost Lab + Zombie Lab sit side by side under the hero, so they never wrap on a phone. */
+/* Ghost Lab + Ghost Card stay side by side on a phone; Zombie Lab wraps under them.
+   On wider screens all three 44px pills sit on one row. */
 .lab-pills {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 0.5rem;
   width: 100%;
   max-width: 100%;
+}
+
+.lab-pills > .ghost-lab-cta,
+.lab-pills > .ghost-card-cta,
+.lab-pills > .zombie-lab-cta {
+  flex: 1 1 9.5rem;
 }
 
 .zombie-lab-cta {
@@ -1092,6 +1125,11 @@
 @keyframes zombie-pill-glow {
   0%, 100% { box-shadow: 0 0 8px rgb(74 222 128 / 0.5), 0 6px 14px rgb(20 83 45 / 0.3); }
   50% { box-shadow: 0 0 20px rgb(74 222 128 / 0.95), 0 0 36px rgb(34 197 94 / 0.55), 0 6px 14px rgb(20 83 45 / 0.35); }
+}
+
+@keyframes ghost-card-pill-glow {
+  0%, 100% { box-shadow: 0 0 8px rgb(125 211 252 / 0.5), 0 6px 14px rgb(12 74 110 / 0.3); }
+  50% { box-shadow: 0 0 20px rgb(186 230 253 / 0.95), 0 0 36px rgb(56 189 248 / 0.55), 0 6px 14px rgb(12 74 110 / 0.35); }
 }
 
 /* Shimmer once, then flash the full word solid three times, then loop. */
@@ -1228,8 +1266,10 @@
   .ghost-wiggle,
   .ghost-bubble-text,
   .ghost-lab-cta-text,
+  .ghost-card-cta-text,
   .zombie-lab-cta-text,
   .ghost-lab-cta,
+  .ghost-card-cta,
   .zombie-lab-cta,
   .thanks-leaf {
     animation: none;
@@ -1239,6 +1279,12 @@
     background-image: none;
     color: #f5f3ff;
     -webkit-text-fill-color: #f5f3ff;
+  }
+
+  .ghost-card-cta-text {
+    background-image: none;
+    color: #e0f2fe;
+    -webkit-text-fill-color: #e0f2fe;
   }
 
   .zombie-lab-cta-text {
@@ -1673,4 +1719,202 @@ html.theme-thanksgiving {
     animation: none;
     display: none;
   }
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Happy Holidays look (cosmetic only). Extends the Winter look. Toggle off
+ * after the holiday by setting HOLIDAYS_THEME_ON to false in
+ * src/lib/youcog/themes.ts, or pick another Look in the picker.
+ * All rules are scoped to .theme-winter.
+ * ------------------------------------------------------------------------- */
+.haunt-shell.theme-winter,
+html.theme-winter {
+  --color-canvas: #071422;
+  --color-panel: rgb(12 32 58 / 0.92);
+  --color-inset: #06101c;
+  --color-ink: #e8f4ff;
+  --color-mist: #b8d4ea;
+  --color-faint: #7aa0c0;
+  --color-line: #2a5080;
+  --color-line-strong: #7ec8f0;
+  --color-accent: #c8ecff;
+  --color-accent-fg: #071422;
+}
+
+.haunt-shell.theme-winter {
+  background:
+    radial-gradient(120% 60% at 50% -10%, #163a66 0%, transparent 60%),
+    radial-gradient(70% 40% at 100% 0%, rgb(160 220 255 / 0.18), transparent 52%),
+    radial-gradient(50% 35% at 0% 0%, rgb(90 160 220 / 0.16), transparent 55%),
+    linear-gradient(180deg, #0c1c33 0%, #071422 55%, #050e18 100%);
+}
+
+.haunt-backdrop.theme-winter,
+.theme-winter .haunt-backdrop {
+  background:
+    radial-gradient(ellipse at 50% -4%, rgb(210 235 255 / 0.28), transparent 58%),
+    radial-gradient(ellipse at 12% 8%, rgb(120 190 255 / 0.18), transparent 52%),
+    radial-gradient(ellipse at 88% 10%, rgb(180 230 255 / 0.14), transparent 50%);
+}
+
+.theme-winter .haunt-fog-layer {
+  background:
+    radial-gradient(40% 70% at 12% 85%, rgb(80 150 210 / 0.28), transparent 70%),
+    radial-gradient(35% 60% at 38% 95%, rgb(200 235 255 / 0.16), transparent 70%),
+    radial-gradient(45% 75% at 62% 88%, rgb(90 160 220 / 0.22), transparent 70%),
+    radial-gradient(35% 60% at 88% 95%, rgb(180 230 255 / 0.14), transparent 70%);
+}
+
+.theme-winter .haunt-mark::before {
+  background: radial-gradient(circle, rgb(230 246 255 / 0.78) 0%, rgb(150 210 255 / 0.4) 38%, rgb(90 160 220 / 0.16) 58%, transparent 72%);
+}
+
+.theme-winter .haunt-mark .snow-cap {
+  right: -10px;
+  bottom: -2px;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 0 5px rgb(200 236 255 / 0.8));
+}
+
+.theme-winter .top-banner {
+  background:
+    radial-gradient(60% 140% at 12% 50%, rgb(120 190 255 / 0.38), transparent 70%),
+    linear-gradient(90deg, #0e243f, #0a1a30 60%, #071422);
+}
+
+.theme-winter .top-banner .font-spooky,
+.theme-winter .font-spooky.text-violet-100,
+.theme-winter .font-spooky.text-violet-200 {
+  color: #e8f6ff;
+}
+
+.theme-winter .seasonal-greeting {
+  color: #c8ecff;
+  text-shadow: 0 0 12px rgb(160 220 255 / 0.45);
+}
+
+.theme-winter .bg-panel.rounded-panel::after,
+.theme-winter .bg-panel.rounded-shell::after {
+  box-shadow:
+    0 0 0 1px rgb(150 210 255 / 0.35),
+    0 0 20px rgb(80 160 220 / 0.28),
+    inset 0 0 16px rgb(200 236 255 / 0.12);
+}
+
+.theme-winter .featured-faucet {
+  border-color: rgb(150 210 255 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(230 246 255 / 0.12),
+    0 12px 28px rgb(0 0 0 / 0.32);
+}
+
+.theme-winter .featured-faucet::after {
+  box-shadow:
+    0 0 0 1px rgb(150 210 255 / 0.45),
+    0 0 22px rgb(80 160 220 / 0.35),
+    inset 0 0 16px rgb(200 236 255 / 0.16);
+}
+
+.theme-winter .haunt-btn-frame > button {
+  background: linear-gradient(180deg, #3d7eb8, #21598c);
+  box-shadow: 0 8px 18px rgb(20 50 90 / 0.5), inset 0 1px 0 rgb(230 246 255 / 0.3);
+}
+
+.theme-winter .haunt-btn-frame > button:disabled {
+  box-shadow: none;
+}
+
+@keyframes holiday-haunt-glow {
+  0%, 100% { box-shadow: 0 8px 18px rgb(20 50 90 / 0.5), inset 0 1px 0 rgb(230 246 255 / 0.3); }
+  50% { box-shadow: 0 10px 22px rgb(80 160 220 / 0.45), inset 0 1px 0 rgb(230 246 255 / 0.4); }
+}
+
+.theme-winter .haunt-btn-frame > button:not(:disabled) {
+  animation-name: holiday-haunt-glow;
+}
+
+.theme-winter .ghost-card-wrap {
+  position: relative;
+}
+
+/* Tiny snowflake badge on the ghost card; does not cover a custom or Lab pfp. */
+.theme-winter .ghost-card-wrap::after {
+  content: "";
+  position: absolute;
+  right: -0.15rem;
+  top: 0.15rem;
+  z-index: 4;
+  width: 1.15rem;
+  height: 1.15rem;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23e8f6ff' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M8 1.4v13.2M1.4 8h13.2M3.5 3.5l9 9M12.5 3.5l-9 9'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 0 3px rgb(160 220 255 / 0.7));
+}
+
+.holiday-snow {
+  position: absolute;
+  top: -8%;
+  z-index: 0;
+  display: block;
+  opacity: 0.75;
+  animation-name: holiday-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 4px rgb(200 236 255 / 0.55));
+}
+
+@keyframes holiday-snow-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: 0.85; }
+  90% { opacity: 0.65; }
+  100% { transform: translate3d(var(--snow-drift, 12px), 112vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow {
+    animation: none;
+    top: 18%;
+    opacity: 0.45;
+    transform: none;
+  }
+  .holiday-snow:nth-child(odd) { top: 42%; }
+  .holiday-snow:nth-child(3n) { top: 68%; }
+  .theme-winter .haunt-btn-frame > button:not(:disabled) {
+    animation: none;
+  }
+}
+
+
+/* Ghost Card page (shareable holiday persona). Classes prefixed persona-card-*
+   so they never collide with the home hero .ghost-card-wrap. */
+.persona-card-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.persona-card-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.persona-card-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 80;
+  transform: translateX(-50%);
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  pointer-events: none;
 }
