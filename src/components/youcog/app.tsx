@@ -123,12 +123,28 @@ function ThemePicker() {
   );
 }
 
+/** "How the seal works": leads the home page so the plain-language limits come before any headline claim. */
+function SealBox() {
+  return (
+    <details open className="rounded-panel border border-line px-4 py-3 text-sm text-mist" data-testid="seal-box">
+      <summary className="flex h-11 cursor-pointer items-center text-ink">How the seal works</summary>
+      <ul className="flex flex-col gap-2 pb-2">
+        <li>Youcog reads pages through a proxy, so those sites don't see your browser directly.</li>
+        <li>No cookies are sent, and page scripts never run.</li>
+        <li>Your network can see that you used Youcog, not which sites were read.</li>
+        <li>Your question is sent to an AI provider to answer it. We don't keep a history of your questions.</li>
+        <li>Burn or a refresh drops the session. Some technical records still exist, as described in Privacy.</li>
+      </ul>
+    </details>
+  );
+}
+
 function YoucogIntro({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <GhostStage compact={compact} />
       <p className="max-w-sm text-base leading-relaxed text-ink">
-        Youcog opens sealed tabs for the question you give it. The sites never see your browser, and the session stays in memory until you burn it.
+        Youcog opens sealed tabs for the question you give it. It reads pages through a proxy, so those sites don't see your browser directly, and the session stays in memory until you burn it.
       </p>
       <p className="max-w-sm text-sm leading-relaxed text-mist">
         <a
@@ -165,17 +181,18 @@ function Welcome() {
       <div className="flex flex-col gap-4">
         <p className="font-spooky text-2xl tracking-wide text-violet-200">YOUCOGNITO</p>
         <h1 className="max-w-xl font-spooky text-4xl tracking-wide text-ink sm:text-5xl">
-          Private AI research, without a trace.
+          Private AI research in sealed tabs.
         </h1>
         <p className="max-w-xl text-base leading-relaxed text-mist">
-          Ask Youcog a question. It reads the web for you in sealed tabs, so the sites never see your browser, and the
-          session lives only in memory.
+          Ask Youcog a question. It reads the web for you in sealed tabs through a proxy, so those sites don't see your
+          browser directly, and the session lives only in memory.
         </p>
+        <SealBox />
       </div>
       <ul className="grid gap-3 sm:grid-cols-3">
         <li className="rounded-panel border border-line bg-panel p-4">
           <p className="text-sm font-medium text-ink">Memory only</p>
-          <p className="mt-2 text-sm leading-relaxed text-mist">Refresh or Burn ends it. Nothing is written down.</p>
+          <p className="mt-2 text-sm leading-relaxed text-mist">Refresh or Burn ends the session. We don't keep a history of your questions.</p>
         </li>
         <li className="rounded-panel border border-line bg-panel p-4">
           <p className="text-sm font-medium text-ink">Storage off</p>
@@ -646,11 +663,12 @@ export function YoucogApp() {
               <YoucogIntro compact />
               <p className="font-spooky text-3xl tracking-wide text-violet-200">YOUCOGNITO</p>
               <h1 className="font-spooky text-4xl tracking-wide">
-                Private AI research, without a trace.
+                Private AI research in sealed tabs.
               </h1>
               <p className="text-base leading-relaxed text-mist">
-                Ask Youcog a question. It reads the web for you in sealed tabs, so the sites never see your browser.
+                Ask Youcog a question. It reads the web for you in sealed tabs through a proxy, so those sites don't see your browser directly.
               </p>
+              <SealBox />
             </div>
           ) : null}
           <form
@@ -796,16 +814,6 @@ export function YoucogApp() {
             {addressError ? <p className="text-sm text-danger">{addressError}</p> : null}
           </form>
 
-          <details className="rounded-panel border border-line px-4 py-3 text-sm text-mist">
-            <summary className="flex h-11 cursor-pointer items-center text-ink">How the seal works</summary>
-            <ul className="flex flex-col gap-2 pb-2">
-              <li>Youcog fetches the page. Your browser does not.</li>
-              <li>No cookies are sent, and page scripts never run.</li>
-              <li>Your network can see that you used Youcog, not which sites were read.</li>
-              <li>Burn or a refresh drops the session. It is not saved.</li>
-            </ul>
-          </details>
-
           {trace.length > 0 ? (
             <ol className="flex flex-col gap-2 px-1">
               {trace.slice(-6).map((item) => (
@@ -815,7 +823,7 @@ export function YoucogApp() {
               ))}
             </ol>
           ) : (
-            <p className="px-1 text-sm text-faint">Nothing in this session is written to disk.</p>
+            <p className="px-1 text-sm text-faint">We don't keep a history of your questions. Some technical records still exist; see Privacy.</p>
           )}
           <SiteFooter />
         </aside>

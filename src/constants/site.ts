@@ -5,4 +5,4 @@ export const X_HANDLE = "@Youcognito";
 export const GITHUB_URL = "https://github.com/GreentimeSolutions/template";
 export const LINKTREE_URL = "https://linktr.ee/youcognito";
 export const SITE_DESCRIPTION =
-  "Youcognito is private AI research on Base: Youcog reads the web in sealed tabs so sites never see your browser, plus a daily YOUCOG faucet.";
+  "Youcognito is private AI research on Base: Youcog reads the web in sealed tabs through a proxy, so those sites don't see your browser directly, plus a daily YOUCOG faucet.";

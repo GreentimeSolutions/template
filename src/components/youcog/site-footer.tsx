@@ -9,7 +9,7 @@ export function SiteFooter({ className = "" }: { className?: string }) {
     <footer data-testid="site-footer" className={`rounded-panel border border-line bg-panel/60 p-4 text-sm text-mist ${className}`}>
       <p className="font-spooky text-lg tracking-wide text-violet-200">About Youcognito</p>
       <p className="mt-1 leading-relaxed">
-        Private AI research on Base. Youcog reads the web for you in sealed tabs, so the sites never see your browser, and
+        Private AI research on Base. Youcog reads the web for you in sealed tabs through a proxy, so those sites don't see your browser directly, and
         the session vanishes when you burn it. There's also a daily YOUCOG faucet for the community. An experimental
         project, not financial advice.
       </p>
