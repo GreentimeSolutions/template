@@ -25,7 +25,7 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <LegalPage title="Terms" updated="November 9, 2026">
+    <LegalPage title="Terms" updated="December 5, 2026">
       <p className="text-ink">By using Youcognito you agree to these terms. They're short on purpose.</p>
       <LegalSection title="An experiment">
         <p>
@@ -41,15 +41,21 @@ function TermsPage() {
       </LegalSection>
       <LegalSection title="The faucet">
         <p>
-          The daily faucet is a community giveaway while supplies last. Amounts, streak bonuses, the listen boost, the save bonus, and
+          The daily faucet is a community giveaway while supplies last. Amounts, streak bonuses, and
           limits can change or stop at any time. One claim per person per day.
         </p>
       </LegalSection>
       <LegalSection title="Anonymous tips">
         <p>
           Anonymous tips are paid from your earned faucet claims through the app wallet. The public post in /recast does not name
-          the sender, but timing can still be correlated. Tips earn gift points. Rewards, if any, are announced separately. Nobody
-          promises that tips, points, or YOUCOG will be worth anything later. You can opt out of receiving tips in the app.
+          the sender, but timing can still be correlated. Tips do not earn a later reward. Nobody
+          promises that tips or YOUCOG will be worth anything later. You can opt out of receiving tips in the app.
+        </p>
+      </LegalSection>
+      <LegalSection title="Who can use Youcognito">
+        <p>
+          You must be 18 or older. Void where prohibited. Do not use Youcognito if the law where you live forbids it,
+          including if you are in a sanctioned country or are a sanctioned person.
         </p>
       </LegalSection>
       <LegalSection title="Play fair">

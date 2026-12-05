@@ -111,7 +111,7 @@ export function AnonTips() {
           : "";
         setMsg({
           ok: true,
-          text: `Ready: ${formatTipNumber(r.amount)} YOUCOG to @${r.recipientUsername} (${formatTipNumber(r.giftPoints)} gift point${r.giftPoints === 1 ? "" : "s"}).${preview} Post would read: ${r.castText}${embedNote}${r.pointsPending ? ` ${r.message ?? "Gift points from this tip are pending review."}` : ""}`,
+          text: `Ready: ${formatTipNumber(r.amount)} YOUCOG to @${r.recipientUsername}.${preview} Post would read: ${r.castText}${embedNote}`,
           url: r.dryRun ? null : r.url,
         });
         const s = (await call("/api/anon-tips")) as Status;
@@ -154,7 +154,7 @@ export function AnonTips() {
         pays them and posts in /recast, so your name isn&apos;t shown. Timing can still be correlated.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-mist">
-        Tips earn gift points. Rewards, if any, are announced separately.
+        Tips do not earn a later reward.
       </p>
       {!status ? (
         <button
@@ -239,33 +239,23 @@ export function AnonTips() {
             {status.todayCount}/{status.dailyCountCap} · {status.todayAmount.toLocaleString()} tipped.
           </p>
           <div className="mt-4 rounded-seal border border-line bg-inset p-3">
-            <p className="text-sm font-medium text-ink">My tips &amp; gift points</p>
+            <p className="text-sm font-medium text-ink">My tips</p>
             <p className="mt-1 text-sm text-mist">
-              {status.giftPoints.toLocaleString()} gift point{status.giftPoints === 1 ? "" : "s"} from{" "}
-              {status.tipCount.toLocaleString()} tip{status.tipCount === 1 ? "" : "s"} ({status.pointsPerHundred} per 100
-              YOUCOG).
+              {status.tipCount.toLocaleString()} tip{status.tipCount === 1 ? "" : "s"} sent. Tips do not earn a later reward.
             </p>
-            {status.pendingPoints ? (
-              <p className="mt-1 text-xs text-mist">
-                {status.pendingPoints.toLocaleString()} gift point{status.pendingPoints === 1 ? "" : "s"} pending review.
-              </p>
-            ) : null}
             {status.heldCount ? (
               <p className="mt-1 text-xs text-mist">
                 {status.heldCount} tip{status.heldCount === 1 ? "" : "s"} ({(status.heldAmount ?? 0).toLocaleString()} YOUCOG) waiting for
                 review. Nothing has been sent yet, and the amount is set aside from your balance.
               </p>
             ) : null}
-            {!status.redemptionOpen ? (
-              <p className="mt-1 text-xs text-mist">Rewards, if any, are announced separately.</p>
-            ) : null}
             {status.recentTips.length ? (
               <ul className="mt-2 space-y-1 text-xs text-mist">
                 {status.recentTips.map((t, i) => (
                   <li key={`${t.createdAt}-${i}`}>
-                    {formatTipNumber(t.amount)} to @{t.recipientUsername} · {formatTipNumber(t.giftPoints)} pt
+                    {formatTipNumber(t.amount)} to @{t.recipientUsername}
                     {t.dryRun ? " · preview" : ""}
-                    {t.held ? " · waiting for review" : t.pointsPending ? " · points pending" : ""}
+                    {t.held ? " · waiting for review" : ""}
                     {t.txHash ? (
                       <>
                         {" · "}
