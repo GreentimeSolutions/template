@@ -6,7 +6,7 @@ export const MAP_TREE: MapNode = {
   children: [
     { id: "research", title: "Private AI research", text: "Youcog reads the web in sealed tabs; the session lives in memory.", children: [
       { id: "sealed", title: "Sealed tabs", text: "Pages load through a proxy. Scripts never run." },
-      { id: "burn", title: "Burn", text: "Ends the session. Nothing is written down." },
+      { id: "burn", title: "Burn", text: "Ends the session. We don't keep a history of your questions." },
       { id: "deep", title: "Deep Mission", text: "Unlocked by holding 10M YOUCOG (Hold 10M tile)." },
     ] },
     { id: "youcog", title: "YOUCOG token", text: "CA 0x92Bff5D88157114DfC4a0A00F3496AA7e2E7EbA3", children: [
@@ -14,17 +14,14 @@ export const MAP_TREE: MapNode = {
     ] },
     { id: "faucet", title: "Daily faucet", text: "Daily YOUCOG gift while supplies last.", href: "/", children: [
       { id: "streaks", title: "Streaks & streak flames", text: "Streak counter with flame tiers." },
-      { id: "ycurv-bonus", title: "YCURV holder bonus", text: "Extra on claims for YCURV holders." },
-      { id: "forge", title: "Forge quests", text: "Claim streaks and purchases unlock quest-only cosmetics." },
     ] },
     { id: "lab", title: "Ghost Lab", text: "Dress your ghost and mint 1 of 1,000.", href: "/lab", children: [
       { id: "ghosts", title: "YoucogGhosts", text: "1,000 ERC-721 · first 100 free · deployed & verified by @bankrbot · 0x298b…7bf1a" },
-      { id: "shop", title: "Ghost Shop", text: "Cosmetics bought with YOUCOG, which goes back to the faucet. Quest rewards are quest-only.", href: "/lab/shop" },
+      { id: "shop", title: "Ghost Shop", text: "Try on looks for your ghost.", href: "/lab/shop" },
       { id: "medal", title: "Founder's Medal", text: "1/1 ERC-721 (YCFOUNDER) · 0xb4c4…8d5d" },
     ] },
     { id: "ycurv", title: "YCURV", text: "Youcog Curve · Mint Club bonding curve, paid in YOUCOG · 0xB62C395519f0D51A637a5cc73C1819b71BfB6984", href: "/curve", children: [
       { id: "mintclub", title: "Mint Club page", href: "https://mint.club/token/base/YCURV" },
-      { id: "stake", title: "Stake (preview)", text: "View-only page.", href: "/stake" },
     ] },
     { id: "tiles", title: "Home tiles", children: [
       { id: "run", title: "Run", text: "Youcognito Run game" },
@@ -36,13 +33,12 @@ export const MAP_TREE: MapNode = {
       { id: "themes", title: "Seasonal modes", text: "Ghost (default) plus Autumn, Winter, Spring and Summer. Saved on your device." },
       { id: "eggs", title: "Tap anywhere", text: "Easter eggs and new features show up year round." },
     ] },
-    { id: "dao", title: "nito DAO", text: "Governance; details after review." },
+    { id: "dao", title: "nito", text: "nito work is paused; no vote, nothing to earn." },
     { id: "community", title: "Community", children: [
       { id: "x", title: "X @Youcognito", href: "https://x.com/Youcognito" },
       { id: "tg", title: "Telegram", href: "https://t.me/Youcognito" },
       { id: "fc", title: "Farcaster", href: "https://farcaster.xyz/greentime1" },
       { id: "lt", title: "Linktree", href: "https://linktr.ee/youcognito" },
-      { id: "docs", title: "Docs (GitBook)", href: "https://youcognito.gitbook.io/youcognito-docs/" },
     ] },
   ],
 };
