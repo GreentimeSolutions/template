@@ -84,11 +84,11 @@ export function CosmeticsStore() {
       </div>
       <div style={{ position: "relative", display: "flex", justifyContent: "center", margin: "8px 0", background: "#111a44", border: `1px solid ${sel ? RC[sel.rarity] : "#2a3570"}`, borderRadius: 14 }}>
         <GhostCanvas outfit={shown} px={6} />
-        <div style={{ position: "absolute", left: 8, top: 6, fontSize: 9, color: sel ? RC[sel.rarity] : "#8892b0" }}>{sel ? `TRYING ON · ${sel.rarity.toUpperCase()}` : "EQUIPPED"}</div>
+        <div style={{ position: "absolute", left: 8, top: 6, fontSize: 9, color: sel ? RC[sel.rarity] : "#8892b0" }}>{sel ? "TRYING ON" : "EQUIPPED"}</div>
       </div>
       {sel && (
         <div data-testid="tryon-bar" style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 8 }}>
-          <div style={{ flex: 1, fontSize: 11 }}><b>{sel.name}</b><div style={{ color: "#8892b0", fontSize: 9 }}>{sel.questOnly ? `🔒 Earn in Forge quests: ${sel.questOnly}` : owned.includes(sel.id) ? "Owned" : `${fmt(sel.price)} YOUCOG`}</div></div>
+          <div style={{ flex: 1, fontSize: 11 }}><b>{sel.name}</b><div style={{ color: "#8892b0", fontSize: 9 }}>{sel.questOnly ? `🔒 Earn in Forge quests: ${sel.questOnly}` : owned.includes(sel.id) ? "Owned" : "Try it on"}</div></div>
           {owned.includes(sel.id) ? <button data-testid="equip" onClick={() => equip(sel)} style={btn("#39ff14", "#0a0f2c")}>{equipped[sel.cat] === sel.id ? "UNEQUIP" : "EQUIP"}</button>
             : sel.questOnly ? <button data-testid="see-quest" onClick={() => { setView("quests"); setTryOn(null); }} style={{ fontSize: 9, color: "#f5b301", background: "none", border: "1px solid #f5b301", borderRadius: 8, padding: "6px 8px" }}>QUEST ONLY · {QUEST_FOR_ITEM[sel.id] ? `${progress(QUEST_FOR_ITEM[sel.id], sig, local, simDone).pct}%` : ""}</button>
             : <button data-testid="buy" onClick={() => { setBuyErr(null); setSheet(sel); }} style={btn("#0052ff", "#fff")}>BUY</button>}
@@ -134,7 +134,7 @@ export function CosmeticsStore() {
               {c.buyOnly && !have && <span style={{ position: "absolute", left: 3, top: 3, fontSize: 8, color: "#9cc0ff" }}>SHOP</span>}
               <GhostCanvas outfit={{ skin: "skin-classic", [c.cat]: c.id }} px={2} />
               <div>{c.name}</div>
-              <div style={{ color: RC[c.rarity] }}>{on ? "EQUIPPED" : have ? "OWNED" : c.questOnly ? "Earn in quests" : `${fmt(c.price)}`}</div>
+              <div style={{ color: RC[c.rarity] }}>{on ? "EQUIPPED" : have ? "OWNED" : c.questOnly ? "Earn in quests" : "Try on"}</div>
             </button>
           );
         })}
@@ -147,7 +147,7 @@ export function CosmeticsStore() {
           <div data-testid="buy-sheet" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 390, margin: "0 auto", background: "#111a44", borderTop: `3px solid ${RC[sheet.rarity]}`, borderRadius: "16px 16px 0 0", padding: 16 }}>
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
               <GhostCanvas outfit={{ ...equipped, [sheet.cat]: sheet.id }} px={3} />
-              <div><div style={{ fontWeight: 700 }}>{sheet.name}</div><div style={{ color: RC[sheet.rarity], fontSize: 11 }}>{sheet.rarity}</div>
+              <div><div style={{ fontWeight: 700 }}>{sheet.name}</div>
                 <div style={{ fontSize: 18, marginTop: 4 }}>{fmt(sheet.price)} YOUCOG</div></div>
             </div>
             <div style={{ fontSize: 11, color: "#c9d1e6", marginTop: 10, lineHeight: 1.5 }}>The YOUCOG you spend goes back to the faucet, so other people can claim it.</div>

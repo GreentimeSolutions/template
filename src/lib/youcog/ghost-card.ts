@@ -1,6 +1,5 @@
 /** Deterministic holiday Ghost Card generator. Runs in the browser only; nothing is sent or saved. */
 
-export type GhostRarity = [name: string, weight: number, color: string];
 export type GhostCard = {
   name: string;
   title: string;
@@ -8,13 +7,12 @@ export type GhostCard = {
   power: string;
   wish: string;
   tip: string;
-  rar: GhostRarity;
+  accent: string;
   body: string;
   bg: [string, string];
   eyes: string;
   mouth: string;
   hat: string;
-  stats: { Stealth: number; Mischief: number; Glow: number; Chill: number };
   seed: number;
 };
 
@@ -46,7 +44,7 @@ const FIRST = ["Frost", "Mist", "Tinsel", "Wisp", "Nimbus", "Echo", "Flurry", "H
 const LAST = ["Whisperton", "Vanish", "McSpook", "Drift", "Hollow", "Fadewell", "Shimmer", "Snowbell", "Nightcap", "Mumblesby", "Glimmer", "Lurkley", "Frostwick", "Peekaboo"];
 const TITLES = ["Keeper of Sealed Tabs", "Burner of Browser Trails", "Night Shift Researcher", "Cookie Crumb Banisher", "Lurker of Quiet Libraries", "Snow Day Strategist", "Tracker Dodger, First Class", "Midnight Fact Finder", "Collector of Unread Tabs", "Professional Disappearer"];
 const HAUNTS = ["an incognito window", "a snowed-in observatory", "the attic of an old library", "a frozen server room", "the back row of a midnight movie", "a cabin with no Wi-Fi", "a very quiet group chat", "a lantern-lit bookshop"];
-const POWERS = ["Vanishes the second anyone says track me", "Can read a whole page without leaving a footprint", "Turns cookie banners into snowflakes", "Floats past every pop-up uninvited", "Remembers everything except who asked", "Glows brighter when it is unobserved", "Hides in plain sight, mostly under blankets"];
+const POWERS = ["Vanishes the second anyone says track me", "Reads a whole page through a sealed tab", "Turns cookie banners into snowflakes", "Floats past every pop-up uninvited", "Remembers everything except who asked", "Glows brighter when it is unobserved", "Hides in plain sight, mostly under blankets"];
 const WISHES = ["A year with zero trackers.", "Hot cocoa and a sealed tab.", "Snow all day, no ads at all.", "One quiet scroll with no follow-ups.", "Everyone burning their sessions on time.", "A fresh start on January 1st."];
 const TIPS = [
   "Clear your session when you finish a late-night research spiral.",
@@ -60,7 +58,7 @@ const TIPS = [
   "Update your apps. Many updates are quiet security fixes.",
   "Never send anyone your recovery phrase. Ever. No real giveaway asks for it.",
 ];
-const RARITY: GhostRarity[] = [["Common", 60, "#c4b8d6"], ["Frosted", 25, "#a8dcff"], ["Spectral", 11, "#c9a8ff"], ["Legendary", 4, "#ffd77a"]];
+const ACCENTS = ["#c4b8d6", "#a8dcff", "#c9a8ff", "#ffd77a", "#b8f0d4"];
 const BODY = ["#f4f1fb", "#e3ecff", "#e6fff3", "#f3e6ff", "#fff5e1"];
 const BG: [string, string][] = [["#2b1450", "#12071f"], ["#16284f", "#0a1226"], ["#3a1646", "#150a20"], ["#123a4a", "#08161e"], ["#2f1a4d", "#0f0719"]];
 const EYES = ["round", "sleepy", "sparkle", "wink", "wide"];
@@ -71,16 +69,6 @@ function pick<T>(r: () => number, a: T[]): T {
   return a[Math.floor(r() * a.length)]!;
 }
 
-function weighted(r: () => number): GhostRarity {
-  let t = r() * 100;
-  let c = 0;
-  for (const x of RARITY) {
-    c += x[1];
-    if (t < c) return x;
-  }
-  return RARITY[0]!;
-}
-
 export function normalizeHandle(name: string): string {
   return name.trim().toLowerCase().replace(/^@/, "") || "ghost";
 }
@@ -88,7 +76,7 @@ export function normalizeHandle(name: string): string {
 export function makeGhost(name: string): GhostCard {
   const key = normalizeHandle(name);
   const r = rngFrom("youcognito-ghost-v1:" + key);
-  const rar = weighted(r);
+  const accent = pick(r, ACCENTS);
   const g: GhostCard = {
     name: pick(r, FIRST) + " " + pick(r, LAST),
     title: pick(r, TITLES),
@@ -96,30 +84,19 @@ export function makeGhost(name: string): GhostCard {
     power: pick(r, POWERS),
     wish: pick(r, WISHES),
     tip: pick(r, TIPS),
-    rar,
+    accent,
     body: pick(r, BODY),
     bg: pick(r, BG),
     eyes: pick(r, EYES),
     mouth: pick(r, MOUTHS),
     hat: pick(r, HATS),
-    stats: {
-      Stealth: 40 + Math.floor(r() * 60),
-      Mischief: 40 + Math.floor(r() * 60),
-      Glow: 40 + Math.floor(r() * 60),
-      Chill: 40 + Math.floor(r() * 60),
-    },
     seed: Math.floor(r() * 1e9),
   };
-  if (rar[0] === "Legendary") {
-    (Object.keys(g.stats) as (keyof GhostCard["stats"])[]).forEach((k) => {
-      g.stats[k] = Math.max(g.stats[k], 85);
-    });
-  }
   return g;
 }
 
 export function shareText(g: GhostCard): string {
-  return `I'm ${g.name}, ${g.title}. 👻 ${g.rar[0]} ghost, haunting ${g.haunt}.\n\nWhat kind of ghost are you?`;
+  return `I'm ${g.name}, ${g.title}. 👻 Haunting ${g.haunt}.\n\nWhat kind of ghost are you?`;
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -173,7 +150,7 @@ function ghostSVG(g: GhostCard): string {
   if (g.hat === "scarf") scarf = `<g><path d="M360 700 Q540 770 720 700 L725 745 Q540 815 355 745Z" fill="#d9372f"/><rect x="640" y="725" width="55" height="120" rx="10" fill="#d9372f" transform="rotate(-8 640 725)"/><path d="M366 715 L714 715" stroke="#fff" stroke-width="8" opacity=".5" stroke-dasharray="26 18"/></g>`;
   const body = `<path d="M350 560 Q350 330 540 330 Q730 330 730 560 L730 890 Q700 850 670 890 Q640 930 610 890 Q580 850 540 890 Q500 930 470 890 Q440 850 410 890 Q380 930 350 890 Z" fill="${g.body}"/>`;
   const arms = `<ellipse cx="338" cy="690" rx="34" ry="52" fill="${g.body}" transform="rotate(20 338 690)"/><ellipse cx="742" cy="690" rx="34" ry="52" fill="${g.body}" transform="rotate(-20 742 690)"/>`;
-  return `<g transform="translate(0,-50)"><g class="gc-float"><ellipse cx="540" cy="540" rx="300" ry="360" fill="${g.rar[2]}" opacity=".12"/>${arms}${body}${cheeks}${eyes}${mouth}${scarf}${hat}</g></g>`;
+  return `<g transform="translate(0,-50)"><g class="gc-float"><ellipse cx="540" cy="540" rx="300" ry="360" fill="${g.accent}" opacity=".12"/>${arms}${body}${cheeks}${eyes}${mouth}${scarf}${hat}</g></g>`;
 }
 
 export function cardSVG(g: GhostCard): string {
@@ -182,27 +159,19 @@ export function cardSVG(g: GhostCard): string {
   for (let i = 0; i < 46; i++) {
     snow += `<circle cx="${Math.floor(r() * 1080)}" cy="${Math.floor(r() * 1350)}" r="${(1.5 + r() * 4).toFixed(1)}" fill="#fff" opacity="${(0.2 + r() * 0.5).toFixed(2)}"/>`;
   }
-  let stats = "";
-  let i = 0;
-  for (const [k, v] of Object.entries(g.stats)) {
-    const x = 80 + (i % 2) * 470;
-    const y = 1100 + Math.floor(i / 2) * 58;
-    stats += `<text x="${x}" y="${y}" fill="#c4b8d6" font-size="28">${k}</text><rect x="${x + 130}" y="${y - 22}" width="260" height="16" rx="8" fill="#ffffff" opacity=".12"/><rect x="${x + 130}" y="${y - 22}" width="${Math.round((260 * v) / 100)}" height="16" rx="8" fill="${g.rar[2]}"/>`;
-    i++;
-  }
   const tip = wrap("Tip: " + g.tip, 50);
   const FF = 'font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" ${FF}>
 <defs><radialGradient id="gc-bg" cx="50%" cy="30%" r="90%"><stop offset="0" stop-color="${g.bg[0]}"/><stop offset="1" stop-color="${g.bg[1]}"/></radialGradient></defs>
 <rect width="1080" height="1350" fill="url(#gc-bg)"/>${snow}
-<rect x="24" y="24" width="1032" height="1302" rx="40" fill="none" stroke="${g.rar[2]}" stroke-width="3" opacity=".7"/>
+<rect x="24" y="24" width="1032" height="1302" rx="40" fill="none" stroke="${g.accent}" stroke-width="3" opacity=".7"/>
 <text x="80" y="104" fill="#eceae6" font-size="28" font-weight="700" letter-spacing="3">👻 YOUCOGNITO.COM · GHOST CARD</text>
-<rect x="800" y="64" width="200" height="52" rx="26" fill="${g.rar[2]}"/><text x="900" y="99" text-anchor="middle" fill="#1a0b2e" font-size="26" font-weight="800">${g.rar[0].toUpperCase()}</text>
 <style>@keyframes gc-bob{50%{transform:translateY(-14px)}}.gc-float{animation:gc-bob 4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.gc-float{animation:none}}</style>
 ${ghostSVG(g)}
 <text x="540" y="985" text-anchor="middle" fill="#fff" font-size="62" font-weight="800">${esc(g.name)}</text>
-<text x="540" y="1032" text-anchor="middle" fill="${g.rar[2]}" font-size="30" font-weight="600">${esc(g.title)}</text>
-${stats}
+<text x="540" y="1032" text-anchor="middle" fill="${g.accent}" font-size="30" font-weight="600">${esc(g.title)}</text>
+<text x="80" y="1100" fill="#c4b8d6" font-size="28">Power <tspan fill="#fff" font-weight="600">${esc(g.power)}</tspan></text>
+<text x="80" y="1150" fill="#c4b8d6" font-size="28">Wish <tspan fill="#fff" font-weight="600">${esc(g.wish)}</tspan></text>
 <text x="80" y="1222" fill="#c4b8d6" font-size="28">Haunts <tspan fill="#fff" font-weight="600">${esc(g.haunt)}</tspan></text>
 <text x="80" y="1268" fill="#b3a6c8" font-size="26">${tspans(tip, 80, 32)}</text>
 </svg>`;

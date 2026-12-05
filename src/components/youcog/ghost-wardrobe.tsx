@@ -64,7 +64,7 @@ export function GhostWardrobe({ startBalance = 15000 }: { startBalance?: number 
             <button key={c.id} data-item={c.id} onClick={() => tap(c.id)} style={{ padding: 4, borderRadius: 10, border: `2px solid ${on ? "#f5b301" : "#2a3570"}`, background: "#111a44", color: "#fff", fontSize: 9 }}>
               <GhostCanvas outfit={{ skin: "skin-classic", [c.cat]: c.id }} px={2} />
               <div>{c.name}</div>
-              <div style={{ color: RC[c.rarity] }}>{have ? (on ? "WEARING" : "OWNED") : QUEST_ONLY[c.id] ? "QUEST" : `${RARITY_PRICE[c.rarity]} · ${c.rarity}`}</div>
+              <div style={{ color: RC[c.rarity] }}>{have ? (on ? "WEARING" : "OWNED") : QUEST_ONLY[c.id] ? "QUEST" : "Try on"}</div>
             </button>
           );
         })}

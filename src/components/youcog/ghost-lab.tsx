@@ -149,7 +149,7 @@ export function GhostLab() {
         {contestItem ? (
           <div data-testid="contest-badge" style={{ color: "#f5b301", fontSize: 8, letterSpacing: ".02em", lineHeight: 1.25, marginTop: 2 }}>Contest only, not mintable</div>
         ) : (
-          <div style={{ color: RC[c.rarity] }}>{on ? "WEARING" : have ? "OWNED" : QO[c.id] ? "QUEST" : `${RARITY_PRICE[c.rarity]} · ${c.rarity}`}</div>
+          <div style={{ color: RC[c.rarity] }}>{on ? "WEARING" : have ? "OWNED" : QO[c.id] ? "QUEST" : "Try on"}</div>
         )}
       </button>
     );
