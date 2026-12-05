@@ -21,13 +21,10 @@ import {
   createHeadInjector,
   isDocumentPath,
   isInstallQuery,
+  isOwnShareCardPath,
   renderInstallPageHtml,
   renderWebManifest,
 } from "../../scripts/grok-pwa-shared.mjs";
-
-// Home and the trust pages ship their own og:url / og:description / canonical (the platform rewrite strips og:url and
-// had no og:image on the home page), so they skip the rewrite like /stats.
-const OWN_SHARE_CARD = new Set(["", "/stats", "/privacy", "/terms"]);
 
 interface GrokPwaEvent {
   url: URL;
@@ -102,7 +99,7 @@ export default async function grokPwaMiddleware(
 
   if (!isDocumentPath(path)) return next();
   // Pages that ship their own share card (OG/Twitter meta from the route head) skip the platform OG rewrite.
-  if (OWN_SHARE_CARD.has(path.replace(/\/$/, ""))) return next();
+  if (isOwnShareCardPath(path)) return next();
 
   const result = await next();
   if (

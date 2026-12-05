@@ -13,6 +13,7 @@ import {
   injectGrokPwaHead,
   isDocumentPath,
   isInstallQuery,
+  isOwnShareCardPath,
   renderInstallPageHtml,
   renderWebManifest,
   snapshotOgIdentity,
@@ -93,7 +94,8 @@ function wrapHtmlResponses(middlewares, cwd) {
       method === "GET" &&
       String(req.headers.accept ?? "").includes("text/html") &&
       !isInstallQuery(rawUrl) &&
-      isDocumentPath(pathOnly);
+      isDocumentPath(pathOnly) &&
+      !isOwnShareCardPath(pathOnly);
     if (!looksLikeDocument) {
       next();
       return;

@@ -28,6 +28,15 @@ const SHARE_META_KEYS = new Set([
   "x:game:image:height",
 ]);
 
+/** Paths that ship their own share-card meta (OG/Twitter) and must skip the platform OG rewrite. */
+export const OWN_SHARE_CARD_PATHS = new Set(["", "/stats", "/privacy", "/terms", "/ghost-card", "/gallery"]);
+
+/** True when the document path already has route-level OG/Twitter tags that must be left alone. */
+export function isOwnShareCardPath(pathname) {
+  const path = String(pathname ?? "").split("?", 1)[0].replace(/\/$/, "");
+  return OWN_SHARE_CARD_PATHS.has(path);
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")

@@ -11,6 +11,7 @@ import {
   injectGrokPwaHead,
   isDocumentPath,
   isInstallQuery,
+  isOwnShareCardPath,
   publicAppHost,
   renderWebManifest,
   resolveOgCardAsset,
@@ -539,3 +540,24 @@ test("vite plugin bakes og identity as a virtual module", () => {
   assert.match(plugin, /snapshotOgIdentity/);
 });
 
+test("own-share-card paths skip the platform OG rewrite", () => {
+  assert.equal(isOwnShareCardPath("/"), true);
+  assert.equal(isOwnShareCardPath(""), true);
+  assert.equal(isOwnShareCardPath("/stats"), true);
+  assert.equal(isOwnShareCardPath("/privacy"), true);
+  assert.equal(isOwnShareCardPath("/terms"), true);
+  assert.equal(isOwnShareCardPath("/ghost-card"), true);
+  assert.equal(isOwnShareCardPath("/ghost-card?n=Andy"), true);
+  assert.equal(isOwnShareCardPath("/ghost-card/"), true);
+  assert.equal(isOwnShareCardPath("/gallery"), true);
+  assert.equal(isOwnShareCardPath("/lab"), false);
+  assert.equal(isOwnShareCardPath("/ghost-card-og.png"), false);
+  const middleware = readFileSync(join(TEMPLATE_ROOT, "server/middleware/grok-pwa.ts"), "utf8");
+  assert.match(middleware, /isOwnShareCardPath\(path\)/);
+  const plugin = readFileSync(join(TEMPLATE_ROOT, "scripts/grok-pwa-plugin.mjs"), "utf8");
+  assert.match(plugin, /isOwnShareCardPath\(pathOnly\)/);
+  const route = readFileSync(join(TEMPLATE_ROOT, "src/routes/ghost-card.tsx"), "utf8");
+  assert.match(route, /ghost-card-og\.png/);
+  assert.match(route, /ghost-card-fc\.png/);
+  assert.match(route, /imageUrl: FC_IMAGE/);
+});

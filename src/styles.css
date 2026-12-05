@@ -1896,7 +1896,9 @@ html.theme-winter {
 .persona-card-page [data-testid="site-footer"] a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
 }
 
 .persona-card-art svg {

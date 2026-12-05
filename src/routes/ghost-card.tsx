@@ -4,11 +4,14 @@ import { APP_URL, miniAppEmbed } from "@/lib/youcog/miniapp";
 
 const TITLE = "Ghost Card · Youcognito";
 const DESC = "Meet your holiday ghost. Get a shareable ghost persona card. Nothing leaves your device.";
+/** 1200x630 for Open Graph / Twitter (summary_large_image). */
 const OG = `${APP_URL}/ghost-card-og.png`;
+/** 1200x800 (3:2) for Farcaster miniapp embeds. */
+const FC_IMAGE = `${APP_URL}/ghost-card-fc.png`;
 const PAGE = `${APP_URL}/ghost-card`;
 const embed = JSON.stringify({
   ...miniAppEmbed,
-  imageUrl: OG,
+  imageUrl: FC_IMAGE,
   button: {
     ...miniAppEmbed.button,
     title: "Open Ghost Card",

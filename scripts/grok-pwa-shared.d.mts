@@ -1,6 +1,8 @@
 export declare const DEFAULT_APP_NAME: string;
 export declare const OG_SERVICE_URL_DEFAULT: string;
 export declare const OG_SITE_REL_PATH: string;
+export declare const OWN_SHARE_CARD_PATHS: Set<string>;
+export declare function isOwnShareCardPath(pathname: string | null | undefined): boolean;
 export declare function escapeHtml(value: unknown): string;
 export declare function appNameFromHost(hostHeader: string | null | undefined): string;
 export declare function publicAppHost(hostHeader: string | null | undefined): string;
