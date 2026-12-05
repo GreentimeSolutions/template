@@ -1893,6 +1893,12 @@ html.theme-winter {
 
 /* Ghost Card page (shareable holiday persona). Classes prefixed persona-card-*
    so they never collide with the home hero .ghost-card-wrap. */
+.persona-card-page [data-testid="site-footer"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .persona-card-art svg {
   display: block;
   width: 100%;

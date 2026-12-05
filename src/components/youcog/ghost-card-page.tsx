@@ -6,11 +6,13 @@ import { cardSVG, cardToPngBlob, makeGhost, shareText, type GhostCard } from "@/
 import { openExternal } from "@/lib/youcog/open-external";
 import { useMiniApp } from "@/lib/youcog/use-miniapp";
 
-function pageUrl(): string {
-  if (typeof window !== "undefined" && window.location?.origin) {
-    return `${window.location.origin}/ghost-card`;
-  }
-  return `${APP_URL}/ghost-card`;
+function pageUrl(seed?: string): string {
+  const base =
+    typeof window !== "undefined" && window.location?.origin
+      ? `${window.location.origin}/ghost-card`
+      : `${APP_URL}/ghost-card`;
+  const n = seed?.trim().slice(0, 24);
+  return n ? `${base}?n=${encodeURIComponent(n)}` : base;
 }
 
 async function shareCast(text: string, embed: string, inMiniApp: boolean) {
@@ -26,6 +28,7 @@ async function shareCast(text: string, embed: string, inMiniApp: boolean) {
 export function GhostCardPage() {
   const miniApp = useMiniApp();
   const [name, setName] = useState("");
+  const [seed, setSeed] = useState("");
   const [current, setCurrent] = useState<GhostCard | null>(null);
   const [toast, setToast] = useState("");
   const [canNativeShare, setCanNativeShare] = useState(false);
@@ -43,6 +46,7 @@ export function GhostCardPage() {
       primed.current = true;
       const v = q.slice(0, 24);
       setName(v);
+      setSeed(v);
       setCurrent(makeGhost(v));
       return;
     }
@@ -63,6 +67,7 @@ export function GhostCardPage() {
       showToast("Type a name first");
       return;
     }
+    setSeed(v);
     setCurrent(makeGhost(v));
     window.setTimeout(() => cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
@@ -90,9 +95,9 @@ export function GhostCardPage() {
     try {
       const b = await cardToPngBlob(svg);
       const file = new File([b], "ghost-card.png", { type: "image/png" });
-      const text = shareText(current) + "\n" + pageUrl();
+      const text = shareText(current) + "\n" + pageUrl(seed);
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text });
-      else await navigator.share({ text: shareText(current), url: pageUrl() });
+      else await navigator.share({ text: shareText(current), url: pageUrl(seed) });
     } catch {
       /* user cancelled */
     }
@@ -108,7 +113,7 @@ export function GhostCardPage() {
             Type your name or handle and Youcog will summon your holiday ghost card. Same name, same ghost, every time.
           </p>
         </div>
-        <Link to="/" className="press shrink-0 rounded-seal border border-line px-3 py-2 text-sm">
+        <Link to="/" className="press inline-flex h-11 shrink-0 items-center rounded-seal border border-line px-3 text-sm">
           Open app
         </Link>
       </header>
@@ -158,7 +163,7 @@ export function GhostCardPage() {
             <button
               type="button"
               className="press min-h-11 flex-1 basis-36 rounded-seal bg-accent px-4 py-3 text-base font-semibold text-accent-fg"
-              onClick={() => void shareCast(shareText(current), pageUrl(), miniApp.inMiniApp)}
+              onClick={() => void shareCast(shareText(current), pageUrl(seed), miniApp.inMiniApp)}
             >
               Share on Farcaster
             </button>
@@ -166,7 +171,7 @@ export function GhostCardPage() {
               type="button"
               className="press min-h-11 flex-1 basis-36 rounded-seal border border-line-strong px-4 py-3 text-base font-semibold"
               onClick={() => {
-                const url = `https://x.com/intent/post?text=${encodeURIComponent(shareText(current))}&url=${encodeURIComponent(pageUrl())}`;
+                const url = `https://x.com/intent/post?text=${encodeURIComponent(shareText(current))}&url=${encodeURIComponent(pageUrl(seed))}`;
                 openExternal(url, miniApp.inMiniApp);
               }}
             >
