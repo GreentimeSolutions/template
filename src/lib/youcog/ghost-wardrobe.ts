@@ -11,7 +11,7 @@ export type Category = "hat" | "shades" | "skin" | "aura" | "trail" | "prop" | "
 export type Rarity = "common" | "rare" | "epic" | "legendary";
 export type Cosmetic = { id: string; name: string; cat: Category; rarity: Rarity; c: string[]; kind: string; via?: "quest" | "buy"; contest?: true };
 /** Quest-only items cannot be bought; buy-only cannot be earned; default is either. */
-export const QUEST_ONLY: Record<string, string> = { "shades-red": "Forge 7-day streak", "aura-base": "Bridge quest (future)", "trail-code": "Collect 5 medals", "trail-coins": "Retired quest", "skin-glitch": "Find 3 glitch ghosts" };
+export const QUEST_ONLY: Record<string, string> = { "shades-red": "Forge 7-day streak", "aura-base": "Bridge quest (future)", "trail-code": "Collect 5 medals", "trail-coins": "Retired quest", "fedora-gold": "Retired quest", "prop-balloon": "Retired quest", "beanie": "Retired quest", "skin-glitch": "Find 3 glitch ghosts" };
 export const BUY_ONLY = ["crown", "prop-duck", "party"];
 export const QUESTS = [{ id: "streak7", name: "Claim 7 days in a row", reward: "shades-red" }];
 

@@ -1,5 +1,5 @@
 /**
- * Forge quests (PREVIEW). 18 quests from the ghost-system plan. Pure logic only.
+ * Forge quests (PREVIEW). Preview quests from the ghost-system plan. Pure logic only.
  * Signals: "real" = read from our faucet DB / Base chain via the read-only /api/quests;
  * "local" = from this device's preview shop inventory; "sim" = no real signal yet, simulated.
  * Claiming a reward only unlocks the item in the local preview inventory (no tx, no DB write).
@@ -18,15 +18,12 @@ export const QUESTS: Quest[] = [
   { id: "streak14", saves: true, name: "Claim 14 days in a row", reward: "skin-lilac", rewardName: "Lilac Sheet", source: "real", goal: 14, value: (s) => s.longestStreak },
   { id: "streak30", saves: true, name: "Claim 30 days in a row", reward: "trail-flame", rewardName: "Flame Trail", source: "real", goal: 30, value: (s) => s.longestStreak },
   { id: "claims10", saves: true, name: "Make 10 claims total", reward: "prop-coffee", rewardName: "Coffee", source: "real", goal: 10, value: (s) => s.totalClaims },
-  { id: "ycurv10", name: "Hold 10+ YCURV", reward: "fedora-gold", rewardName: "Gold Fedora", source: "real", goal: 10, note: "Not earnable yet: needs a verified hold check", value: (s) => s.ycurv },
   { id: "bridge", name: "Bridge YOUCOG once (future)", reward: "aura-base", rewardName: "Base Halo", source: "sim", goal: 1, value: () => 0 },
   { id: "medals5", name: "Collect 5 medals", reward: "trail-code", rewardName: "Code Trail", source: "sim", goal: 5, value: () => 0 },
   { id: "medals15", name: "Collect 15 medals", reward: "prop-wand", rewardName: "Magic Wand", source: "sim", goal: 15, value: () => 0 },
   { id: "glitch3", name: "Find 3 glitch ghosts", reward: "skin-glitch", rewardName: "Glitch Sheet", source: "sim", goal: 3, value: () => 0 },
   { id: "buy1", saves: true, name: "Buy first cosmetic", reward: "prop-briefcase", rewardName: "Briefcase", source: "local", goal: 1, note: "Counts verified Ghost Shop purchases", value: (_s, l) => l.bought },
   { id: "allcats", saves: true, name: "Own one item per category", reward: "aura-sparkle", rewardName: "Sparkles", source: "local", goal: 6, value: (_s, l) => l.categoriesOwned },
-  { id: "rcst", name: "Recast claim (RCST)", reward: "prop-balloon", rewardName: "Balloon", source: "sim", goal: 1, value: () => 0 },
-  { id: "listen5", name: "Listen boost 5 times", reward: "beanie", rewardName: "Beanie", source: "sim", goal: 5, value: () => 0 },
   { id: "play3", name: "Play 3 rounds on /play", reward: "propeller", rewardName: "Propeller Cap", source: "sim", goal: 3, value: () => 0 },
   { id: "mint", name: "Mint your 1/1000 ghost", reward: "prop-laptop", rewardName: "Laptop", source: "sim", goal: 1, value: () => 0 },
   { id: "invite", name: "Invite a friend who claims", reward: "aura-none-blue", rewardName: "Blue Glow", source: "sim", goal: 1, value: () => 0 },
