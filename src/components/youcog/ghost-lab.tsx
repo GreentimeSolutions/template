@@ -194,6 +194,7 @@ export function GhostLab() {
         </button>
       </div>
       {homeMsg && <div data-testid="home-ghost-status" role="status" style={{ marginTop: 8, color: "#9cc0ff", fontSize: 12, textAlign: "center" }}>{homeMsg}</div>}
+      <a data-testid="open-gallery" href="/gallery" style={{ display: "block", marginTop: 10, padding: 10, borderRadius: 12, border: "1px solid #3a86ff", color: "#9cc0ff", fontSize: 11, textAlign: "center", textDecoration: "none" }}>SEE THE GHOST GALLERY</a>
       {minting ? (
         <>
           <a data-testid="open-shop" href="/lab/shop" style={{ display: "block", marginTop: 10, padding: 10, borderRadius: 12, border: "1px solid #3a86ff", color: "#9cc0ff", fontSize: 11, textAlign: "center", textDecoration: "none" }}>OPEN GHOST SHOP</a>

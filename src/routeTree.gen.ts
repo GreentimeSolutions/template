@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CurveRouteImport } from './routes/curve'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GhostCardRouteImport } from './routes/ghost-card'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as MapRouteImport } from './routes/map'
@@ -29,6 +30,7 @@ import { Route as ApiBuysRouteImport } from './routes/api/buys'
 import { Route as ApiDeepMissionRouteImport } from './routes/api/deep-mission'
 import { Route as ApiFeedbackRouteImport } from './routes/api/feedback'
 import { Route as ApiFidClaimRouteImport } from './routes/api/fid-claim'
+import { Route as ApiGalleryRouteImport } from './routes/api/gallery'
 import { Route as ApiGhostImageRouteImport } from './routes/api/ghost-image'
 import { Route as ApiGhostsSupplyRouteImport } from './routes/api/ghosts-supply'
 import { Route as ApiHolderRouteImport } from './routes/api/holder'
@@ -71,6 +73,11 @@ const CurveRoute = CurveRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GhostCardRoute = GhostCardRouteImport.update({
@@ -157,6 +164,11 @@ const ApiFeedbackRoute = ApiFeedbackRouteImport.update({
 const ApiFidClaimRoute = ApiFidClaimRouteImport.update({
   id: '/api/fid-claim',
   path: '/api/fid-claim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGalleryRoute = ApiGalleryRouteImport.update({
+  id: '/api/gallery',
+  path: '/api/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGhostImageRoute = ApiGhostImageRouteImport.update({
@@ -304,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/curve': typeof CurveRoute
   '/feedback': typeof FeedbackRoute
+  '/gallery': typeof GalleryRoute
   '/ghost-card': typeof GhostCardRoute
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
@@ -321,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/api/deep-mission': typeof ApiDeepMissionRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/fid-claim': typeof ApiFidClaimRoute
+  '/api/gallery': typeof ApiGalleryRoute
   '/api/ghost-image': typeof ApiGhostImageRoute
   '/api/ghosts-supply': typeof ApiGhostsSupplyRoute
   '/api/holder': typeof ApiHolderRoute
@@ -354,6 +368,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/curve': typeof CurveRoute
   '/feedback': typeof FeedbackRoute
+  '/gallery': typeof GalleryRoute
   '/ghost-card': typeof GhostCardRoute
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
@@ -371,6 +386,7 @@ export interface FileRoutesByTo {
   '/api/deep-mission': typeof ApiDeepMissionRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/fid-claim': typeof ApiFidClaimRoute
+  '/api/gallery': typeof ApiGalleryRoute
   '/api/ghost-image': typeof ApiGhostImageRoute
   '/api/ghosts-supply': typeof ApiGhostsSupplyRoute
   '/api/holder': typeof ApiHolderRoute
@@ -405,6 +421,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/curve': typeof CurveRoute
   '/feedback': typeof FeedbackRoute
+  '/gallery': typeof GalleryRoute
   '/ghost-card': typeof GhostCardRoute
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
@@ -422,6 +439,7 @@ export interface FileRoutesById {
   '/api/deep-mission': typeof ApiDeepMissionRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/fid-claim': typeof ApiFidClaimRoute
+  '/api/gallery': typeof ApiGalleryRoute
   '/api/ghost-image': typeof ApiGhostImageRoute
   '/api/ghosts-supply': typeof ApiGhostsSupplyRoute
   '/api/holder': typeof ApiHolderRoute
@@ -457,6 +475,7 @@ export interface FileRouteTypes {
     | '/'
     | '/curve'
     | '/feedback'
+    | '/gallery'
     | '/ghost-card'
     | '/lab'
     | '/map'
@@ -474,6 +493,7 @@ export interface FileRouteTypes {
     | '/api/deep-mission'
     | '/api/feedback'
     | '/api/fid-claim'
+    | '/api/gallery'
     | '/api/ghost-image'
     | '/api/ghosts-supply'
     | '/api/holder'
@@ -507,6 +527,7 @@ export interface FileRouteTypes {
     | '/'
     | '/curve'
     | '/feedback'
+    | '/gallery'
     | '/ghost-card'
     | '/lab'
     | '/map'
@@ -524,6 +545,7 @@ export interface FileRouteTypes {
     | '/api/deep-mission'
     | '/api/feedback'
     | '/api/fid-claim'
+    | '/api/gallery'
     | '/api/ghost-image'
     | '/api/ghosts-supply'
     | '/api/holder'
@@ -557,6 +579,7 @@ export interface FileRouteTypes {
     | '/'
     | '/curve'
     | '/feedback'
+    | '/gallery'
     | '/ghost-card'
     | '/lab'
     | '/map'
@@ -574,6 +597,7 @@ export interface FileRouteTypes {
     | '/api/deep-mission'
     | '/api/feedback'
     | '/api/fid-claim'
+    | '/api/gallery'
     | '/api/ghost-image'
     | '/api/ghosts-supply'
     | '/api/holder'
@@ -608,6 +632,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CurveRoute: typeof CurveRoute
   FeedbackRoute: typeof FeedbackRoute
+  GalleryRoute: typeof GalleryRoute
   GhostCardRoute: typeof GhostCardRoute
   LabRoute: typeof LabRoute
   MapRoute: typeof MapRoute
@@ -625,6 +650,7 @@ export interface RootRouteChildren {
   ApiDeepMissionRoute: typeof ApiDeepMissionRoute
   ApiFeedbackRoute: typeof ApiFeedbackRoute
   ApiFidClaimRoute: typeof ApiFidClaimRoute
+  ApiGalleryRoute: typeof ApiGalleryRoute
   ApiGhostImageRoute: typeof ApiGhostImageRoute
   ApiGhostsSupplyRoute: typeof ApiGhostsSupplyRoute
   ApiHolderRoute: typeof ApiHolderRoute
@@ -676,6 +702,13 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ghost-card': {
@@ -795,6 +828,13 @@ declare module '@tanstack/react-router' {
       path: '/api/fid-claim'
       fullPath: '/api/fid-claim'
       preLoaderRoute: typeof ApiFidClaimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/gallery': {
+      id: '/api/gallery'
+      path: '/api/gallery'
+      fullPath: '/api/gallery'
+      preLoaderRoute: typeof ApiGalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ghost-image': {
@@ -1000,6 +1040,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CurveRoute: CurveRoute,
   FeedbackRoute: FeedbackRoute,
+  GalleryRoute: GalleryRoute,
   GhostCardRoute: GhostCardRoute,
   LabRoute: LabRoute,
   MapRoute: MapRoute,
@@ -1017,6 +1058,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDeepMissionRoute: ApiDeepMissionRoute,
   ApiFeedbackRoute: ApiFeedbackRoute,
   ApiFidClaimRoute: ApiFidClaimRoute,
+  ApiGalleryRoute: ApiGalleryRoute,
   ApiGhostImageRoute: ApiGhostImageRoute,
   ApiGhostsSupplyRoute: ApiGhostsSupplyRoute,
   ApiHolderRoute: ApiHolderRoute,

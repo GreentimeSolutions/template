@@ -17,6 +17,7 @@ export const MAP_TREE: MapNode = {
     ] },
     { id: "lab", title: "Ghost Lab", text: "Dress your ghost and mint 1 of 1,000.", href: "/lab", children: [
       { id: "ghosts", title: "YoucogGhosts", text: "1,000 ERC-721 · first 100 free · deployed & verified by @bankrbot · 0x298b…7bf1a" },
+      { id: "gallery", title: "Ghost Gallery", text: "See every minted ghost, filter by trait.", href: "/gallery" },
       { id: "shop", title: "Ghost Shop", text: "Try on looks for your ghost.", href: "/lab/shop" },
       { id: "medal", title: "Founder's Medal", text: "1/1 ERC-721 (YCFOUNDER) · 0xb4c4…8d5d" },
     ] },
