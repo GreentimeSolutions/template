@@ -17,6 +17,7 @@ import { Route as GhostCardRouteImport } from './routes/ghost-card'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PlayRouteImport } from './routes/play'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as StakeRouteImport } from './routes/stake'
 import { Route as StatsRouteImport } from './routes/stats'
@@ -98,6 +99,11 @@ const MapRoute = MapRouteImport.update({
 const PlayRoute = PlayRouteImport.update({
   id: '/play',
   path: '/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -321,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
   '/play': typeof PlayRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/stake': typeof StakeRoute
   '/stats': typeof StatsRoute
@@ -373,6 +380,7 @@ export interface FileRoutesByTo {
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
   '/play': typeof PlayRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/stake': typeof StakeRoute
   '/stats': typeof StatsRoute
@@ -426,6 +434,7 @@ export interface FileRoutesById {
   '/lab': typeof LabRoute
   '/map': typeof MapRoute
   '/play': typeof PlayRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/stake': typeof StakeRoute
   '/stats': typeof StatsRoute
@@ -480,6 +489,7 @@ export interface FileRouteTypes {
     | '/lab'
     | '/map'
     | '/play'
+    | '/pricing'
     | '/privacy'
     | '/stake'
     | '/stats'
@@ -532,6 +542,7 @@ export interface FileRouteTypes {
     | '/lab'
     | '/map'
     | '/play'
+    | '/pricing'
     | '/privacy'
     | '/stake'
     | '/stats'
@@ -584,6 +595,7 @@ export interface FileRouteTypes {
     | '/lab'
     | '/map'
     | '/play'
+    | '/pricing'
     | '/privacy'
     | '/stake'
     | '/stats'
@@ -637,6 +649,7 @@ export interface RootRouteChildren {
   LabRoute: typeof LabRoute
   MapRoute: typeof MapRoute
   PlayRoute: typeof PlayRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   StakeRoute: typeof StakeRoute
   StatsRoute: typeof StatsRoute
@@ -737,6 +750,13 @@ declare module '@tanstack/react-router' {
       path: '/play'
       fullPath: '/play'
       preLoaderRoute: typeof PlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1045,6 +1065,7 @@ const rootRouteChildren: RootRouteChildren = {
   LabRoute: LabRoute,
   MapRoute: MapRoute,
   PlayRoute: PlayRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   StakeRoute: StakeRoute,
   StatsRoute: StatsRoute,

@@ -550,6 +550,7 @@ test("own-share-card paths skip the platform OG rewrite", () => {
   assert.equal(isOwnShareCardPath("/ghost-card?n=Andy"), true);
   assert.equal(isOwnShareCardPath("/ghost-card/"), true);
   assert.equal(isOwnShareCardPath("/gallery"), true);
+  assert.equal(isOwnShareCardPath("/pricing"), true);
   assert.equal(isOwnShareCardPath("/lab"), false);
   assert.equal(isOwnShareCardPath("/ghost-card-og.png"), false);
   const middleware = readFileSync(join(TEMPLATE_ROOT, "server/middleware/grok-pwa.ts"), "utf8");

@@ -29,7 +29,7 @@ const SHARE_META_KEYS = new Set([
 ]);
 
 /** Paths that ship their own share-card meta (OG/Twitter) and must skip the platform OG rewrite. */
-export const OWN_SHARE_CARD_PATHS = new Set(["", "/stats", "/privacy", "/terms", "/ghost-card", "/gallery"]);
+export const OWN_SHARE_CARD_PATHS = new Set(["", "/stats", "/privacy", "/terms", "/ghost-card", "/gallery", "/pricing"]);
 
 /** True when the document path already has route-level OG/Twitter tags that must be left alone. */
 export function isOwnShareCardPath(pathname) {
