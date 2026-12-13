@@ -659,6 +659,7 @@ export function GhostStage({ compact: small = false }: { compact?: boolean }) {
             className="ghost-card-cta press"
             onClick={() => { location.href = "/ghost-card"; }}
           >
+            <img src="/ghost-card-pill.webp" alt="" width={30} height={30} className="ghost-card-cta-icon" draggable={false} />
             <span className="ghost-card-cta-text">GHOST CARD</span>
           </button>
           <button

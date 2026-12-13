@@ -3,7 +3,7 @@ import { GhostCardPage } from "@/components/youcog/ghost-card-page";
 import { APP_URL, miniAppEmbed } from "@/lib/youcog/miniapp";
 
 const TITLE = "Ghost Card · Youcognito";
-const DESC = "Meet your holiday ghost. Get a shareable ghost persona card. Nothing leaves your device.";
+const DESC = "Meet your ghost. Get a shareable 3D ghost card. Nothing leaves your device.";
 /** 1200x630 for Open Graph / Twitter (summary_large_image). */
 const OG = `${APP_URL}/ghost-card-og.png`;
 /** 1200x800 (3:2) for Farcaster miniapp embeds. */

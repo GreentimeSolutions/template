@@ -1044,6 +1044,8 @@
 }
 
 .ghost-card-cta {
+  gap: 0.35rem;
+  padding-left: 0.5rem;
   border: 1px solid rgb(186 230 253 / 0.95);
   background: #0c4a6e;
   box-shadow: 0 0 14px rgb(125 211 252 / 0.7), 0 6px 14px rgb(12 74 110 / 0.4);
@@ -1899,6 +1901,15 @@ html.theme-winter {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
+}
+
+.ghost-card-cta-icon {
+  width: 1.875rem;
+  height: 1.875rem;
+  flex: none;
+  margin: -0.125rem 0;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgb(2 6 23 / 0.45));
 }
 
 .persona-card-art svg {

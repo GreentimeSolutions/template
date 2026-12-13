@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteFooter } from "@/components/youcog/site-footer";
 import { APP_URL } from "@/lib/youcog/miniapp";
-import { cardSVG, cardToPngBlob, makeGhost, shareText, type GhostCard } from "@/lib/youcog/ghost-card";
+import { cardSVG, cardToPngBlob, cardToPngBlob3D, makeGhost, shareText, type GhostCard } from "@/lib/youcog/ghost-card";
+import type { GhostScene } from "@/lib/youcog/ghost3d";
 import { openExternal } from "@/lib/youcog/open-external";
 import { useMiniApp } from "@/lib/youcog/use-miniapp";
 
@@ -25,6 +26,44 @@ async function shareCast(text: string, embed: string, inMiniApp: boolean) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
+/** Live 3D ghost (three.js loaded on demand). Falls back to the flat card art if WebGL is unavailable. */
+function GhostCanvas({ card, sceneRef, onFail }: { card: GhostCard; sceneRef: React.MutableRefObject<GhostScene | null>; onFail: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const cardRef = useRef(card);
+  cardRef.current = card;
+  useEffect(() => {
+    let dead = false;
+    let sc: GhostScene | null = null;
+    (async () => {
+      try {
+        const { createGhostScene } = await import("@/lib/youcog/ghost3d");
+        if (dead || !ref.current) return;
+        sc = createGhostScene(ref.current, cardRef.current);
+        sceneRef.current = sc;
+      } catch {
+        if (!dead) onFail();
+      }
+    })();
+    return () => {
+      dead = true;
+      sceneRef.current = null;
+      sc?.dispose();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    sceneRef.current?.setCard(card);
+  }, [card, sceneRef]);
+  return (
+    <canvas
+      ref={ref}
+      data-testid="ghost-3d"
+      aria-label="Your 3D ghost. Drag to spin it."
+      className="block aspect-[9/8] w-full cursor-grab touch-pan-y active:cursor-grabbing"
+    />
+  );
+}
+
 export function GhostCardPage() {
   const miniApp = useMiniApp();
   const [name, setName] = useState("");
@@ -33,6 +72,8 @@ export function GhostCardPage() {
   const [toast, setToast] = useState("");
   const [canNativeShare, setCanNativeShare] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<GhostScene | null>(null);
+  const [flat, setFlat] = useState(false);
   const primed = useRef(false);
 
   useEffect(() => {
@@ -74,10 +115,18 @@ export function GhostCardPage() {
 
   const svg = useMemo(() => (current ? cardSVG(current) : ""), [current]);
 
+  async function getPng(): Promise<Blob> {
+    if (current && sceneRef.current && !flat) {
+      const shot = sceneRef.current.snapshot(1080, 960);
+      return cardToPngBlob3D(current, shot);
+    }
+    return cardToPngBlob(svg);
+  }
+
   async function saveImage() {
     if (!current || !svg) return;
     try {
-      const b = await cardToPngBlob(svg);
+      const b = await getPng();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
       a.download = "ghost-card-" + current.name.toLowerCase().replace(/\s+/g, "-") + ".png";
@@ -93,7 +142,7 @@ export function GhostCardPage() {
   async function moreShare() {
     if (!current || !svg) return;
     try {
-      const b = await cardToPngBlob(svg);
+      const b = await getPng();
       const file = new File([b], "ghost-card.png", { type: "image/png" });
       const text = shareText(current) + "\n" + pageUrl(seed);
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text });
@@ -107,10 +156,10 @@ export function GhostCardPage() {
     <main className="persona-card-page mx-auto flex min-h-dvh max-w-xl flex-col bg-canvas px-4 py-6 text-ink sm:py-10" data-testid="ghost-card-page">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm text-faint tracking-wide">👻 YOUCOGNITO</p>
-          <h1 className="mt-2 font-spooky text-4xl tracking-wide text-ink">What kind of ghost are you?</h1>
+          <p className="text-sm font-bold tracking-[0.18em] text-faint">YOUCOGNITO</p>
+          <h1 className="mt-2 text-4xl font-black leading-[1.05] tracking-tight text-ink">What kind of ghost are you?</h1>
           <p className="mt-2 text-base leading-relaxed text-mist">
-            Type your name or handle and Youcog will summon your holiday ghost card. Same name, same ghost, every time.
+            Type your name or handle and Youcog will build your ghost card. Same name, same ghost, every time. Drag your ghost to spin it.
           </p>
         </div>
         <Link to="/" className="press inline-flex h-11 shrink-0 items-center rounded-seal border border-line px-3 text-sm">
@@ -154,11 +203,32 @@ export function GhostCardPage() {
         <div className="mt-5">
           <div
             ref={cardRef}
-            className="persona-card-art overflow-hidden rounded-[20px] border border-line-strong shadow-[0_18px_50px_rgba(0,0,0,.45)]"
+            className="persona-card-art overflow-hidden rounded-[22px] border border-line-strong shadow-[0_18px_50px_rgba(0,0,0,.45)]"
             data-testid="ghost-card-art"
-            // SVG is built from escaped, generator-owned strings only.
-            dangerouslySetInnerHTML={{ __html: svg }}
-          />
+            style={{ background: `radial-gradient(120% 90% at 50% 20%, ${current.bg[0]}, ${current.bg[1]})`, borderColor: current.accent + "99" }}
+          >
+            <p className="px-5 pt-4 text-[11px] font-extrabold tracking-[0.2em] text-[#E8F6FF]">YOUCOGNITO.COM · GHOST CARD</p>
+            {flat ? (
+              <div
+                // Flat fallback art is built from escaped, generator-owned strings only.
+                dangerouslySetInnerHTML={{ __html: svg }}
+              />
+            ) : (
+              <GhostCanvas card={current} sceneRef={sceneRef} onFail={() => setFlat(true)} />
+            )}
+            {!flat ? (
+              <div className="px-5 pb-5 text-white">
+                <h2 className="text-center text-[2.6rem] font-black leading-none tracking-tight" data-testid="ghost-name">{current.name}</h2>
+                <p className="mt-1.5 text-center text-[15px] font-semibold" style={{ color: current.accent }}>{current.title}</p>
+                <dl className="mt-4 space-y-1.5 text-[14px] leading-snug">
+                  <div><dt className="inline text-[#b3a6c8]">Power </dt><dd className="inline font-semibold">{current.power}</dd></div>
+                  <div><dt className="inline text-[#b3a6c8]">Wish </dt><dd className="inline font-semibold">{current.wish}</dd></div>
+                  <div><dt className="inline text-[#b3a6c8]">Haunts </dt><dd className="inline font-semibold">{current.haunt}</dd></div>
+                </dl>
+                <p className="mt-3 text-[12.5px] leading-snug text-[#a99bc2]">Tip: {current.tip}</p>
+              </div>
+            ) : null}
+          </div>
           <div className="mt-2.5 flex flex-wrap gap-2">
             <button
               type="button"
