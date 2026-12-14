@@ -1,4 +1,5 @@
 import { DATA_SUFFIX } from "@/lib/youcog/builder-code";
+import { FARCASTER_ONLY_REASON, hasVerifiedFid } from "@/lib/youcog/faucet-auth";
 import { createHash } from "node:crypto";
 import {
   createPublicClient,
@@ -143,9 +144,11 @@ export async function claimFromFaucet(input: {
   address: string;
   amount: number;
   ip: string;
-  /** Verified Farcaster FID (Quick Auth). When set, the per-FID limit replaces the per-IP limit. */
+  /** Verified Farcaster FID (Quick Auth). Required: claims without it are refused. */
   fid?: number;
 }): Promise<ClaimResult> {
+  // Farcaster-only: no payout without a verified FID (Quick Auth). Refused before any quote, balance read or send.
+  if (!hasVerifiedFid(input.fid)) return refuse(FARCASTER_ONLY_REASON);
   const requested = normalizeClaimAmount(input.amount);
   if (requested == null) return refuse(`${FAUCET_PICK_MESSAGE}.`);
   // Payout is computed server-side from the USD target and current price. Client amount is not trusted.

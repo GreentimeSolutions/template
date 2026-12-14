@@ -1,6 +1,6 @@
 import { BuyYoucogButton, CoinbaseWalletLink } from "@/components/youcog/buy-youcog";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { claimFaucet } from "@/lib/youcog/youcog.functions";
+import { FARCASTER_MINIAPP_URL, FARCASTER_ONLY_REASON } from "@/lib/youcog/faucet-auth";
 import { useMiniApp } from "@/lib/youcog/use-miniapp";
 import { connectedBaseAddress } from "@/lib/youcog/wallet";
 import { shareToFarcaster, streakText } from "@/lib/youcog/share";
@@ -26,6 +26,8 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
   const [msg, setMsg] = useState<Msg | null>(null);
   const miniApp = useMiniApp();
   const fc = miniApp.inMiniApp;
+  // Farcaster-only claims: outside a Farcaster client the form is replaced by a pointer to the Mini App.
+  const webClosed = miniApp.checked && !fc;
   const [walletAddr, setWalletAddr] = useState<string | null>(null);
   const [useOther, setUseOther] = useState(false);
 
@@ -122,6 +124,10 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
   async function onClaim(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
+    if (!fc) {
+      setMsg({ kind: "err", text: FARCASTER_ONLY_REASON });
+      return;
+    }
     setBusy(true);
     setMsg(null);
     const forge = forgeClaimEnabled();
@@ -143,7 +149,7 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
       let res:
         | { ok: true; amount: number; url: string; streak?: number; multiplier?: number; baseAmount?: number; listenBonus?: boolean; streakBonus?: boolean; ycurvBonus?: number }
         | { ok: false; reason: string };
-      if (fc) {
+      {
         const { sdk } = await import("@farcaster/miniapp-sdk");
         const r = await sdk.quickAuth.fetch(
           `${window.location.origin}/api/fid-claim`,
@@ -154,10 +160,6 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
           },
         );
         res = await r.json();
-      } else {
-        res = await claimFaucet({
-          data: { address: claimAddress, amount, website },
-        });
       }
       if (forge) forgeClaimResolve(res.ok ? { ok: true, amount: res.amount, streak: res.streak } : { ok: false, reason: res.reason });
       if (res.ok) {
@@ -227,7 +229,7 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
       <p className={compact ? "text-sm leading-relaxed text-mist" : "mt-1 text-sm leading-relaxed text-mist"}>
         {fc
           ? `Claim a small YOUCOG gift on Base once a day while supplies last${miniApp.user?.username ? ` as @${miniApp.user.username}` : ""}. One claim per Farcaster account.`
-          : "Claim a small YOUCOG gift on Base once a day while supplies last. YOUCOG has no promised value. One claim per address and per connection."}
+          : "A small YOUCOG gift on Base once a day while supplies last, one claim per Farcaster account. YOUCOG is a community token with no promised value."}
       </p>
       {compact ? (
         <p className="featured-faucet-amount mt-2 font-spooky text-3xl tracking-wide text-violet-200" data-testid="featured-faucet-amount">
@@ -235,6 +237,24 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
         </p>
       ) : null}
       {compact ? null : extras}
+      {webClosed ? (
+        <div className="mt-3 rounded-seal border border-line bg-inset p-3" data-testid="faucet-farcaster-required">
+          <p className="text-sm font-medium leading-relaxed text-ink">{FARCASTER_ONLY_REASON}</p>
+          <p className="mt-1 text-xs leading-relaxed text-mist">
+            Claiming needs a Farcaster account, with one claim per account each day. Your gift is sent to a Base address.
+          </p>
+          <a
+            href={FARCASTER_MINIAPP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="press mt-3 inline-flex h-11 w-full items-center justify-center rounded-seal bg-accent px-4 text-sm font-medium text-accent-fg"
+          >
+            Open in Farcaster
+          </a>
+        </div>
+      ) : !miniApp.checked ? (
+        <p className="mt-3 text-sm text-mist">Checking for Farcaster…</p>
+      ) : (
       <form className="mt-3 flex flex-col gap-3" onSubmit={onClaim}>
         {fc && walletAddr ? (
           <div className="flex flex-col gap-1 text-sm text-mist">
@@ -314,6 +334,7 @@ export function Faucet({ compact = false }: { compact?: boolean } = {}) {
         </button>
         </HauntedButtonFrame>
       </form>
+      )}
       {msg ? (
         <p
           role="status"

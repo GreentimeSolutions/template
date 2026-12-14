@@ -35,6 +35,8 @@ export const Route = createFileRoute("/api/feedback")({
       POST: async ({ request }) => {
         const id = await who(request);
         if (!id.ok) return json(id.status, { ok: false, reason: id.reason });
+        // Farcaster-only payouts: the feedback gift is paid from the faucet wallet, so it needs a verified FID too.
+        if (!id.fid) return json(401, { ok: false, reason: "The feedback gift now needs Farcaster. Open Youcognito in Farcaster to share feedback." });
         // Basic rate limits: per person, per connection, and a global burst cap (the DB uniques are the real guard).
         if (!allow(`fb:${id.fid ?? "web"}:${id.ip}`, 4, 10 * 60_000) || !allow(`fb-ip:${id.ip}`, 8, 10 * 60_000) || !allow("fb-all", 60)) {
           return json(429, { ok: false, reason: "Slow down a little and try again in a few minutes." });

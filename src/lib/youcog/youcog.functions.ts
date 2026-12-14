@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { FAUCET_PICK_MESSAGE, normalizeClaimAmount } from "@/constants/faucet";
+import { FARCASTER_ONLY_REASON } from "@/lib/youcog/faucet-auth";
 
 const missionSchema = z.object({
   mission: z.string().trim().min(2).max(400),
@@ -61,29 +61,18 @@ export const readSealedPage = createServerFn({ method: "POST" })
     return readPublicPage(data.url);
   });
 
-const claimSchema = z.object({
-  address: z.string().trim().min(1).max(100),
-  amount: z.number().int().refine((n) => normalizeClaimAmount(n) != null),
-  website: z.string().max(200).optional(), // honeypot: humans never fill this
-});
-
 function clientIp(): string {
   const fwd = getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim();
   return fwd || getRequestHeader("x-real-ip")?.trim() || "";
 }
 
+/**
+ * Website claims are closed: every faucet claim now needs a verified Farcaster account (see /api/fid-claim).
+ * The endpoint stays so old open tabs get a clear answer; it never reaches the faucet or the send path.
+ */
 export const claimFaucet = createServerFn({ method: "POST" })
-  .validator((input: unknown) => {
-    const parsed = claimSchema.safeParse(input);
-    if (!parsed.success) throw new Error(`${FAUCET_PICK_MESSAGE} and enter a Base address.`);
-    return parsed.data;
-  })
-  .handler(async ({ data }) => {
+  .validator((input: unknown) => input)
+  .handler(async () => {
     noStore();
-    if (data.website) return { ok: false as const, reason: "Claim refused." };
-    if (!allow("faucet", 30, 60 * 1000)) {
-      return { ok: false as const, reason: "The faucet is busy. Try again in a minute." };
-    }
-    const { claimFromFaucet } = await import("./faucet.server");
-    return claimFromFaucet({ address: data.address, amount: data.amount, ip: clientIp() });
+    return { ok: false as const, reason: FARCASTER_ONLY_REASON };
   });
