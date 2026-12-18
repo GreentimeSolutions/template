@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
 import { ListenButton } from "@/components/youcog/listen";
+import { MissionShare } from "@/components/youcog/mission-share";
+import type { MissionKind } from "@/lib/youcog/mission-share";
 
 type BriefProps = {
   text: string;
   onOpenUrl: (url: string) => void;
+  /** When set, shows an opt-in Share button for this result. */
+  share?: { kind: MissionKind; mission: string };
 };
 
 function inlineNodes(text: string, onOpenUrl: (url: string) => void, keyPrefix: string): ReactNode[] {
@@ -51,11 +55,16 @@ function inlineNodes(text: string, onOpenUrl: (url: string) => void, keyPrefix: 
   return nodes;
 }
 
-export function Brief({ text, onOpenUrl }: BriefProps) {
+export function Brief({ text, onOpenUrl, share }: BriefProps) {
   const blocks = text.trim().split(/\n{2,}/);
   return (
     <div className="flex flex-col gap-4 text-base leading-relaxed text-mist">
-      {text.trim().length > 1 ? <ListenButton text={text} /> : null}
+      {text.trim().length > 1 ? (
+        <div className="flex flex-wrap items-start gap-2">
+          <ListenButton text={text} />
+          {share ? <MissionShare kind={share.kind} mission={share.mission} brief={text} /> : null}
+        </div>
+      ) : null}
       {blocks.map((block, blockIndex) => {
         const lines = block.split("\n").filter((line) => line.trim().length > 0);
         const heading = lines.length === 1 ? lines[0].match(/^(#{1,3})\s+(.+)$/) : null;

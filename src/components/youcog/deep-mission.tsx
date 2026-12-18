@@ -29,6 +29,7 @@ export function DeepMission({ onOpenUrl }: { onOpenUrl: (url: string) => void })
   const [note, setNote] = useState("");
   const [mission, setMission] = useState("");
   const [result, setResult] = useState<Result | null>(null);
+  const [resultMission, setResultMission] = useState("");
 
   async function refresh() {
     try {
@@ -87,7 +88,10 @@ export function DeepMission({ onOpenUrl }: { onOpenUrl: (url: string) => void })
         body: JSON.stringify({ mission }),
       }, fc);
       const d = await r.json();
-      if (d.ok) setResult(d);
+      if (d.ok) {
+        setResultMission(mission.trim());
+        setResult(d);
+      }
       else setNote(d.reason ?? "Deep Mission failed.");
     } catch {
       setNote("Deep Mission couldn't respond. Try again.");
@@ -154,7 +158,7 @@ export function DeepMission({ onOpenUrl }: { onOpenUrl: (url: string) => void })
       {note ? <p role="status" className="mt-3 text-sm text-danger">{note}</p> : null}
       {result ? (
         <div className="mt-4 flex flex-col gap-3">
-          <Brief text={result.brief} onOpenUrl={onOpenUrl} />
+          <Brief text={result.brief} onOpenUrl={onOpenUrl} share={{ kind: "deep", mission: resultMission }} />
           {result.sources?.length ? (
             <ul className="flex flex-col gap-1 text-xs">
               {result.sources.map((s) => (

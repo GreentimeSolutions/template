@@ -407,7 +407,7 @@ function Reader({
         <h2 className="font-display text-3xl font-medium tracking-tight text-ink">{tab.title}</h2>
         {tab.url ? <p className="truncate text-sm text-mist">{tab.url}</p> : null}
       </header>
-      {tab.kind === "brief" ? <Brief text={tab.body} onOpenUrl={onOpenUrl} /> : null}
+      {tab.kind === "brief" ? <Brief text={tab.body} onOpenUrl={onOpenUrl} share={{ kind: "mission", mission: tab.title }} /> : null}
       {tab.kind === "page" && tab.status === "reading" ? (
         <p className="pulse-soft text-base text-mist">Reading through the seal. Your browser is not visiting this page.</p>
       ) : null}
