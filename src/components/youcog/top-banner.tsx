@@ -1,5 +1,6 @@
 import { isLabGhostPfp, resolveGhostPfpSrc, useGhostPfp } from "@/lib/youcog/ghost-pfp";
 import { themeGreeting, useTheme } from "@/lib/youcog/themes";
+import { ChristmasLights } from "@/components/youcog/halloween";
 
 /** Small animated spy ghost (same shapes as public/favicon.svg). */
 function BannerGhost() {
@@ -7,6 +8,7 @@ function BannerGhost() {
   const theme = useTheme();
   const thanksgiving = theme === "thanksgiving";
   const holidays = theme === "winter";
+  const christmas = theme === "christmas";
   return (
     <span className="banner-ghost" aria-hidden="true">
       {pfp ? (
@@ -32,6 +34,16 @@ function BannerGhost() {
               <rect x="10.4" y="8.3" width="11.2" height="2" fill="#7f1d1d" />
               <rect x="14.1" y="7.8" width="3.8" height="2.9" fill="#eab308" />
               <rect x="14.9" y="8.4" width="2.2" height="1.7" fill="#7f1d1d" />
+            </g>
+          ) : christmas ? (
+            <g className="banner-ghost-hat santa-hat">
+              <path fill="#d7263d" d="M8.2 11.2C8.6 6.6 11.4 3.4 16.4 2.4c3.4-.7 6.8.6 8.2 3.2.5 1-.3 1.8-1.3 1.5-1.7 2.3-4.3 3.9-7.3 4.3z" />
+              <path fill="#b91c33" d="M16.4 2.4c3.4-.7 6.8.6 8.2 3.2.5 1-.3 1.8-1.3 1.5-1 1.4-2.3 2.5-3.8 3.3.6-3-.4-6-3.1-8z" opacity="0.55" />
+              <circle cx="24.6" cy="6.2" r="2.5" fill="#f7f9fc" />
+              <rect x="6.6" y="10.2" width="18.8" height="3.4" rx="1.7" fill="#f7f9fc" />
+              <circle cx="10.4" cy="11.9" r="0.9" fill="#ffffff" />
+              <circle cx="16" cy="12.1" r="0.9" fill="#ffffff" />
+              <circle cx="21.6" cy="11.9" r="0.9" fill="#ffffff" />
             </g>
           ) : holidays ? (
             <g className="banner-ghost-hat">
@@ -64,6 +76,7 @@ export function TopBanner() {
   const greeting = themeGreeting(useTheme());
   return (
     <div className="top-banner flex h-14 shrink-0 items-center gap-3 px-4">
+      {useTheme() === "christmas" ? <ChristmasLights /> : null}
       <BannerGhost />
       <div className="min-w-0 leading-none">
         <p className="font-spooky text-2xl leading-none tracking-wide text-violet-100">YOUCOGNITO</p>

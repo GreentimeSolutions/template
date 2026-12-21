@@ -1893,6 +1893,180 @@ html.theme-winter {
 }
 
 
+
+/* ---------------------------------------------------------------------------
+ * Christmas look (cosmetic only). Extends the Winter look with a Santa hat,
+ * a subtle string of holiday lights and warm red / emerald / gold accents.
+ * Toggle off after Christmas by setting CHRISTMAS_THEME_ON to false in
+ * src/lib/youcog/themes.ts to rotate back to Winter / Happy Holidays.
+ * All rules are scoped to .theme-christmas.
+ * ------------------------------------------------------------------------- */
+.haunt-shell.theme-christmas,
+html.theme-christmas {
+  --color-canvas: #071422;
+  --color-panel: rgb(12 32 58 / 0.92);
+  --color-inset: #06101c;
+  --color-ink: #eef6ff;
+  --color-mist: #c2d9ec;
+  --color-faint: #86a8c6;
+  --color-line: #2a5080;
+  --color-line-strong: #7ec8f0;
+  --color-accent: #ffd98a;
+  --color-accent-fg: #071422;
+}
+
+.haunt-shell.theme-christmas {
+  background:
+    radial-gradient(120% 60% at 50% -10%, #163a66 0%, transparent 60%),
+    radial-gradient(70% 40% at 100% 0%, rgb(31 138 76 / 0.2), transparent 52%),
+    radial-gradient(50% 35% at 0% 0%, rgb(200 30 58 / 0.16), transparent 55%),
+    linear-gradient(180deg, #0c1c33 0%, #071422 55%, #050e18 100%);
+}
+
+.haunt-backdrop.theme-christmas,
+.theme-christmas .haunt-backdrop {
+  background:
+    radial-gradient(ellipse at 50% -4%, rgb(255 217 138 / 0.16), transparent 56%),
+    radial-gradient(ellipse at 10% 6%, rgb(200 30 58 / 0.16), transparent 50%),
+    radial-gradient(ellipse at 90% 8%, rgb(31 138 76 / 0.18), transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgb(210 235 255 / 0.18), transparent 60%);
+}
+
+.theme-christmas .haunt-fog-layer {
+  background:
+    radial-gradient(40% 70% at 12% 85%, rgb(80 150 210 / 0.24), transparent 70%),
+    radial-gradient(35% 60% at 38% 95%, rgb(31 138 76 / 0.16), transparent 70%),
+    radial-gradient(45% 75% at 62% 88%, rgb(90 160 220 / 0.2), transparent 70%),
+    radial-gradient(35% 60% at 88% 95%, rgb(200 30 58 / 0.12), transparent 70%);
+}
+
+.theme-christmas .haunt-mark::before {
+  background: radial-gradient(circle, rgb(255 236 190 / 0.7) 0%, rgb(255 200 110 / 0.34) 38%, rgb(200 30 58 / 0.14) 58%, transparent 72%);
+}
+
+.theme-christmas .haunt-mark .santa-hat {
+  right: -10px;
+  bottom: -2px;
+  width: 23px;
+  height: 23px;
+  filter: drop-shadow(0 0 4px rgb(255 200 110 / 0.6));
+}
+
+.theme-christmas .top-banner {
+  background:
+    radial-gradient(60% 140% at 12% 50%, rgb(200 30 58 / 0.34), transparent 70%),
+    radial-gradient(50% 140% at 90% 50%, rgb(31 138 76 / 0.26), transparent 70%),
+    linear-gradient(90deg, #1a1f3a, #0c1c33 60%, #071422);
+}
+
+.theme-christmas .top-banner .font-spooky,
+.theme-christmas .font-spooky.text-violet-100,
+.theme-christmas .font-spooky.text-violet-200 {
+  color: #f4f9ff;
+}
+
+.theme-christmas .seasonal-greeting {
+  color: #ffe2a0;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 10px rgb(255 190 90 / 0.5), 0 0 18px rgb(200 30 58 / 0.25);
+}
+
+.theme-christmas .bg-panel.rounded-panel::after,
+.theme-christmas .bg-panel.rounded-shell::after {
+  box-shadow:
+    0 0 0 1px rgb(150 210 255 / 0.3),
+    0 0 20px rgb(80 160 220 / 0.24),
+    inset 0 0 16px rgb(255 217 138 / 0.08);
+}
+
+.theme-christmas .featured-faucet {
+  border-color: rgb(255 200 110 / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(255 240 210 / 0.12),
+    0 12px 28px rgb(0 0 0 / 0.32);
+}
+
+.theme-christmas .featured-faucet::after {
+  box-shadow:
+    0 0 0 1px rgb(255 200 110 / 0.38),
+    0 0 22px rgb(200 30 58 / 0.22),
+    inset 0 0 16px rgb(255 217 138 / 0.12);
+}
+
+/* Claim button: festive red with a thin gold rim; white label keeps contrast. */
+.theme-christmas .haunt-btn-frame > button {
+  background: linear-gradient(180deg, #d7263d, #a4162c);
+  box-shadow:
+    0 0 0 1px rgb(255 209 102 / 0.55),
+    0 8px 18px rgb(120 16 34 / 0.5),
+    inset 0 1px 0 rgb(255 240 230 / 0.3);
+}
+
+.theme-christmas .haunt-btn-frame > button:disabled {
+  box-shadow: none;
+}
+
+@keyframes christmas-haunt-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgb(255 209 102 / 0.5), 0 8px 18px rgb(120 16 34 / 0.5), inset 0 1px 0 rgb(255 240 230 / 0.3); }
+  50% { box-shadow: 0 0 0 1px rgb(255 224 140 / 0.8), 0 10px 24px rgb(200 30 58 / 0.45), inset 0 1px 0 rgb(255 240 230 / 0.4); }
+}
+
+.theme-christmas .haunt-btn-frame > button:not(:disabled) {
+  animation-name: christmas-haunt-glow;
+}
+
+.theme-christmas .ghost-card-wrap {
+  position: relative;
+}
+
+/* Tiny holly badge on the ghost card; does not cover a custom or Lab pfp. */
+.theme-christmas .ghost-card-wrap::after {
+  content: "";
+  position: absolute;
+  right: -0.15rem;
+  top: 0.15rem;
+  z-index: 4;
+  width: 1.2rem;
+  height: 1.2rem;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='5.6' cy='9' rx='4.4' ry='2.2' transform='rotate(-35 5.6 9)' fill='%231f8a4c'/%3E%3Cellipse cx='10.4' cy='9' rx='4.4' ry='2.2' transform='rotate(35 10.4 9)' fill='%23176e3c'/%3E%3Ccircle cx='8' cy='6.2' r='1.7' fill='%23d7263d'/%3E%3Ccircle cx='6.2' cy='7.4' r='1.5' fill='%23e63950'/%3E%3Ccircle cx='9.8' cy='7.4' r='1.5' fill='%23c81e3a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 0 3px rgb(255 200 110 / 0.5));
+}
+
+/* String of holiday lights along the top edge of the backdrop. */
+.xmas-lights {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 22px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.xmas-bulb {
+  animation: xmas-twinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb {
+    animation: none;
+  }
+  .theme-christmas .haunt-btn-frame > button:not(:disabled) {
+    animation: none;
+  }
+}
+
 /* Ghost Card page (shareable holiday persona). Classes prefixed persona-card-*
    so they never collide with the home hero .ghost-card-wrap. */
 .persona-card-page [data-testid="site-footer"] a {

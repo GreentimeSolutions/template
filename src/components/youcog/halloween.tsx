@@ -63,6 +63,11 @@ function Gear({ theme, i }: { theme: ThemeId; i: number }) {
   switch (theme) {
     case "autumn": return <g><path d="M9 5c3-3 6-1 7 1 1-2 4-4 7-1-2 1-3 3-7 3S11 6 9 5z" fill="#e8742a" /><path d="M16 6v3" stroke="#7a3b0c" strokeWidth="1" />{i % 2 ? <circle cx="26" cy="26" r="3" fill="#ff7a00" /> : null}</g>;
     case "winter": return <g><rect x="7" y="19" width="18" height="3" rx="1.5" fill={i % 2 ? "#d7263d" : "#3a86ff"} /><rect x="19" y="21" width="3" height="6" fill={i % 2 ? "#d7263d" : "#3a86ff"} /><path d="M10 6h12l-2-4h-8z" fill="#ffffff" /><circle cx="16" cy="2" r="1.6" fill="#ffffff" /></g>;
+    case "christmas": return <g>
+      <rect x="7" y="19" width="18" height="3" rx="1.5" fill={i % 2 ? "#c81e3a" : "#1f8a4c"} />
+      <rect x="19" y="21" width="3" height="6" fill={i % 2 ? "#c81e3a" : "#1f8a4c"} />
+      <SantaHat />
+    </g>;
     case "spring": return <g>{[9, 13, 16, 19, 23].map((x, k) => <circle key={x} cx={x} cy={k % 2 ? 4 : 5} r="1.8" fill={["#ff8fc7", "#ffe066", "#b18cff", "#ff8fc7", "#8fe3b0"][k]} />)}</g>;
     case "summer": return <g><rect x="9" y="11.5" width="6" height="4" rx="1.5" fill="#111" /><rect x="17" y="11.5" width="6" height="4" rx="1.5" fill="#111" /><rect x="14" y="12.5" width="4" height="1" fill="#111" /><ellipse cx="16" cy="6" rx="12" ry="2" fill="#f5d48a" /><path d="M10 6c0-4 12-4 12 0z" fill="#f5d48a" /></g>;
     case "thanksgiving": return <g>
@@ -77,6 +82,17 @@ function Gear({ theme, i }: { theme: ThemeId; i: number }) {
     </g>;
     default: return null;
   }
+}
+
+/** Small Santa hat for background ghosts (viewBox 0 0 32 32). */
+function SantaHat() {
+  return (
+    <g>
+      <path d="M9.6 7.4C10.4 3.2 13.6 0.6 18.4 0.2c2.6 1.8 3.6 4.2 3.8 7.2z" fill="#d7263d" />
+      <path d="M20.6 1.4c1.6-1 3.4 0 3.2 1.7-.2 1.5-1.9 2.2-3.2 1.3" fill="#f7f9fc" />
+      <rect x="8.4" y="6.6" width="15.2" height="3.1" rx="1.55" fill="#f7f9fc" />
+    </g>
+  );
 }
 
 const DRIFTERS = [
@@ -122,7 +138,7 @@ export function HauntedBackdrop() {
         <div className="haunt-fog-layer haunt-fog-layer-2" />
       </div>
       {theme === "thanksgiving" ? <ThanksgivingLeaves /> : null}
-      {theme === "winter" ? <HolidaySnow /> : null}
+      {theme === "winter" || theme === "christmas" ? <HolidaySnow /> : null}
     </div>
   );
 }
@@ -211,6 +227,32 @@ function HolidaySnow() {
         </span>
       ))}
     </>
+  );
+}
+
+const LIGHT_COLORS = ["#ffd166", "#ff4d5e", "#3ddc84", "#ffd166", "#7cc4ff"];
+
+/** Subtle string of warm holiday lights draped along the top of the backdrop. */
+export function ChristmasLights() {
+  const n = 13;
+  return (
+    <svg className="xmas-lights" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 4 Q 97 30 195 10 T 390 4" fill="none" stroke="#1d4d33" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+      {Array.from({ length: n }, (_, i) => {
+        const x = 15 + i * 30;
+        // Approximate the draped wire height.
+        const t = x / 390;
+        const y = 4 + 20 * Math.sin(Math.PI * t) * (t < 0.5 ? 1 : 0.8) + 2;
+        const c = LIGHT_COLORS[i % LIGHT_COLORS.length];
+        return (
+          <g key={i} className="xmas-bulb" style={{ animationDelay: `${(i % 4) * -0.7}s`, color: c }}>
+            <circle cx={x} cy={y + 6} r="6.5" fill={c} opacity="0.22" />
+            <rect x={x - 1.3} y={y - 1} width="2.6" height="3" rx="0.6" fill="#2b5a3c" />
+            <ellipse cx={x} cy={y + 6} rx="3" ry="4" fill={c} />
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 
@@ -348,6 +390,21 @@ export function SnowCap({ className }: { className?: string }) {
       <circle cx="8.2" cy="14.2" r="1.15" fill="#ffffff" />
       <circle cx="12" cy="13.1" r="1.35" fill="#ffffff" />
       <circle cx="15.6" cy="14.4" r="1.1" fill="#ffffff" />
+    </svg>
+  );
+}
+
+/** Small Santa hat badge for the header ghost during the Christmas look. */
+export function SantaHatBadge({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path d="M4.6 16.4C5.2 10.6 8.6 6.2 15 4.4c2.4 2.6 3.6 6.4 3.8 12z" fill="#d7263d" />
+      <path d="M15.4 4.2c.4-2.2 3.4-2.6 4.4-.8.9 1.7-.6 3.6-2.4 3.2" fill="#f7f9fc" />
+      <circle cx="18" cy="4.2" r="2.6" fill="#f7f9fc" />
+      <rect x="3" y="15.4" width="18" height="4.4" rx="2.2" fill="#f7f9fc" />
+      <circle cx="7" cy="17.6" r="1.1" fill="#ffffff" />
+      <circle cx="12" cy="17.8" r="1.1" fill="#ffffff" />
+      <circle cx="17" cy="17.6" r="1.1" fill="#ffffff" />
     </svg>
   );
 }
