@@ -1095,12 +1095,20 @@
 /* Ghost Lab + Ghost Card stay side by side on a phone; Zombie Lab wraps under them.
    On wider screens all three 44px pills sit on one row. */
 .lab-pills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 0.5rem;
   width: 100%;
   max-width: 100%;
+}
+
+/* Six pills: two columns on phones (same pairing as before), three columns
+   from the desktop layout up so the row reads 3 + 3 instead of 4 + 2. */
+@media (min-width: 64rem) {
+  .lab-pills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .lab-pills > .ghost-lab-cta,
