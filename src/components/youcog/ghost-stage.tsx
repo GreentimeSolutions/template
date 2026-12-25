@@ -671,6 +671,39 @@ export function GhostStage({ compact: small = false }: { compact?: boolean }) {
           >
             <span className="zombie-lab-cta-text">ZOMBIE LAB</span>
           </button>
+          <a
+            href="https://ghostvault-zeta.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="ghost-vault-cta"
+            aria-label="GhostVault: hide encrypted secrets in photos"
+            title="Hide encrypted secrets in photos"
+            className="ghost-vault-cta press"
+          >
+            <span className="ghost-vault-cta-text">GHOSTVAULT</span>
+          </a>
+          <a
+            href="https://ghostscrub-taupe.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="ghost-scrub-cta"
+            aria-label="GhostScrub: strip hidden GPS & EXIF from photos"
+            title="Strip hidden GPS & EXIF from photos"
+            className="ghost-scrub-cta press"
+          >
+            <span className="ghost-scrub-cta-text">GHOSTSCRUB</span>
+          </a>
+          <a
+            href="https://ghostdrop-beta.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="ghost-drop-cta"
+            aria-label="GhostDrop: burn-after-reading encrypted links"
+            title="Burn-after-reading encrypted links"
+            className="ghost-drop-cta press"
+          >
+            <span className="ghost-drop-cta-text">GHOSTDROP</span>
+          </a>
         </div>
         <MintGhostTile supply={ghostsSupply} />
         <MintZombieTile supply={zombieSupply} />
