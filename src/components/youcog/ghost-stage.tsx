@@ -704,6 +704,17 @@ export function GhostStage({ compact: small = false }: { compact?: boolean }) {
           >
             <span className="ghost-drop-cta-text">GHOSTDROP</span>
           </a>
+          <a
+            href="https://edgemesh.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="edge-mesh-cta"
+            aria-label="Edge Mesh: private P2P encrypted mesh chat, burn-after-chat"
+            title="Private P2P encrypted mesh chat, burn-after-chat"
+            className="edge-mesh-cta press"
+          >
+            <span className="edge-mesh-cta-text">EDGEMESH</span>
+          </a>
         </div>
         <MintGhostTile supply={ghostsSupply} />
         <MintZombieTile supply={zombieSupply} />

@@ -113,7 +113,8 @@
   .zombie-lab-cta.press,
   .ghost-vault-cta.press,
   .ghost-scrub-cta.press,
-  .ghost-drop-cta.press {
+  .ghost-drop-cta.press,
+  .edge-mesh-cta.press {
     transition-property: transform, opacity, background-color, color, filter;
   }
 
@@ -488,7 +489,8 @@
   .zombie-lab-cta,
   .ghost-vault-cta,
   .ghost-scrub-cta,
-  .ghost-drop-cta {
+  .ghost-drop-cta,
+  .edge-mesh-cta {
     animation: none;
   }
 
@@ -1004,7 +1006,8 @@
 .zombie-lab-cta,
 .ghost-vault-cta,
 .ghost-scrub-cta,
-.ghost-drop-cta {
+.ghost-drop-cta,
+.edge-mesh-cta {
   display: inline-flex;
   min-height: 2.75rem;
   flex: 1 1 0;
@@ -1032,7 +1035,8 @@
 .zombie-lab-cta-text,
 .ghost-vault-cta-text,
 .ghost-scrub-cta-text,
-.ghost-drop-cta-text {
+.ghost-drop-cta-text,
+.edge-mesh-cta-text {
   display: inline-block;
   background-size: 220% 100%;
   background-position: 100% 0;
@@ -1103,8 +1107,9 @@
   max-width: 100%;
 }
 
-/* Six pills: two columns on phones (same pairing as before), three columns
-   from the desktop layout up so the row reads 3 + 3 instead of 4 + 2. */
+/* Seven pills: two columns on phones (same pairing as before), three columns
+   from the desktop layout up. The odd last pill (Edge Mesh) is centered on
+   its own row at the same width as the pills above it. */
 @media (min-width: 64rem) {
   .lab-pills {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1116,7 +1121,8 @@
 .lab-pills > .zombie-lab-cta,
 .lab-pills > .ghost-vault-cta,
 .lab-pills > .ghost-scrub-cta,
-.lab-pills > .ghost-drop-cta {
+.lab-pills > .ghost-drop-cta,
+.lab-pills > .edge-mesh-cta {
   flex: 1 1 9.5rem;
 }
 
@@ -1296,12 +1302,14 @@
   .ghost-vault-cta-text,
   .ghost-scrub-cta-text,
   .ghost-drop-cta-text,
+  .edge-mesh-cta-text,
   .ghost-lab-cta,
   .ghost-card-cta,
   .zombie-lab-cta,
   .ghost-vault-cta,
   .ghost-scrub-cta,
   .ghost-drop-cta,
+  .edge-mesh-cta,
   .thanks-leaf {
     animation: none;
   }
@@ -2243,5 +2251,56 @@ html.theme-christmas {
     background-image: none;
     color: #fdf2f8;
     -webkit-text-fill-color: #fdf2f8;
+  }
+}
+
+/* Odd last pill spans the row and stays the width of one column. */
+.lab-pills > .edge-mesh-cta:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 0.5rem) / 2);
+}
+
+@media (min-width: 64rem) {
+  .lab-pills > .edge-mesh-cta:last-child {
+    width: calc((100% - 1rem) / 3);
+  }
+}
+
+/* Edge Mesh pill: indigo accent, same shape, shimmer, and glow as the suite pills. */
+.edge-mesh-cta {
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid rgb(199 210 254 / 0.95);
+  background: #312e81;
+  box-shadow: 0 0 14px rgb(129 140 248 / 0.7), 0 6px 14px rgb(49 46 129 / 0.4);
+  color: #eef2ff;
+  animation: edge-mesh-pill-glow 2.8s ease-in-out infinite;
+  animation-delay: 1.05s;
+}
+
+.edge-mesh-cta-text {
+  background-image: linear-gradient(
+    90deg,
+    #c7d2fe 0%,
+    #a5b4fc 36%,
+    #eef2ff 50%,
+    #a5b4fc 64%,
+    #c7d2fe 100%
+  );
+  animation-delay: 1.05s;
+}
+
+@keyframes edge-mesh-pill-glow {
+  0%, 100% { box-shadow: 0 0 8px rgb(129 140 248 / 0.5), 0 6px 14px rgb(49 46 129 / 0.3); }
+  50% { box-shadow: 0 0 20px rgb(165 180 252 / 0.95), 0 0 36px rgb(99 102 241 / 0.55), 0 6px 14px rgb(49 46 129 / 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-mesh-cta-text {
+    background-image: none;
+    color: #eef2ff;
+    -webkit-text-fill-color: #eef2ff;
   }
 }
