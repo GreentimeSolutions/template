@@ -1,6 +1,6 @@
 import { isLabGhostPfp, resolveGhostPfpSrc, useGhostPfp } from "@/lib/youcog/ghost-pfp";
 import { themeGreeting, useTheme } from "@/lib/youcog/themes";
-import { ChristmasLights } from "@/components/youcog/halloween";
+import { ChristmasLights, NewYearBunting } from "@/components/youcog/halloween";
 
 /** Small animated spy ghost (same shapes as public/favicon.svg). */
 function BannerGhost() {
@@ -9,6 +9,7 @@ function BannerGhost() {
   const thanksgiving = theme === "thanksgiving";
   const holidays = theme === "winter";
   const christmas = theme === "christmas";
+  const newyear = theme === "newyear";
   return (
     <span className="banner-ghost" aria-hidden="true">
       {pfp ? (
@@ -45,6 +46,15 @@ function BannerGhost() {
               <circle cx="16" cy="12.1" r="0.9" fill="#ffffff" />
               <circle cx="21.6" cy="11.9" r="0.9" fill="#ffffff" />
             </g>
+          ) : newyear ? (
+            <g className="banner-ghost-hat party-hat">
+              <path fill="#8b5cf6" d="M16.2 0.6 8.4 12.2h15.4z" />
+              <path fill="#f472b6" d="M11.6 7.4h9.1l1.4 2.1h-11.9z" />
+              <path fill="#facc15" d="M14 3.9h4.3l1.3 2H12.7z" />
+              <circle cx="16.2" cy="1.2" r="1.7" fill="#fde68a" />
+              <path d="M7.2 12.3h17.6" stroke="#fde68a" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M26.4 2.2v3.2M24.8 3.8h3.2" stroke="#fde68a" strokeWidth="0.9" strokeLinecap="round" />
+            </g>
           ) : holidays ? (
             <g className="banner-ghost-hat">
               <ellipse cx="16" cy="11.4" rx="11" ry="2.1" fill="#cfe9ff" opacity="0.55" />
@@ -77,6 +87,7 @@ export function TopBanner() {
   return (
     <div className="top-banner flex h-14 shrink-0 items-center gap-3 px-4">
       {useTheme() === "christmas" ? <ChristmasLights /> : null}
+      {useTheme() === "newyear" ? <NewYearBunting /> : null}
       <BannerGhost />
       <div className="min-w-0 leading-none">
         <p className="font-spooky text-2xl leading-none tracking-wide text-violet-100">YOUCOGNITO</p>

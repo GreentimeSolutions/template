@@ -2104,6 +2104,230 @@ html.theme-christmas {
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * New Year look (cosmetic only). Extends the Winter look with a party hat,
+ * fireworks, falling confetti, bunting and gold / magenta / violet sparkle
+ * accents, plus a "Happy New Year 2027" greeting.
+ * After New Year's, set NEWYEAR_THEME_ON to false in src/lib/youcog/themes.ts
+ * to rotate back to plain Winter.
+ * All rules are scoped to .theme-newyear (plus .nye-* decorations that only
+ * render for the New Year look).
+ * ------------------------------------------------------------------------- */
+.haunt-shell.theme-newyear,
+html.theme-newyear {
+  --color-canvas: #0a0a24;
+  --color-panel: rgb(22 20 60 / 0.92);
+  --color-inset: #07071a;
+  --color-ink: #f4f1ff;
+  --color-mist: #cdc6f0;
+  --color-faint: #9a92c8;
+  --color-line: #3b3478;
+  --color-line-strong: #c4b5fd;
+  --color-accent: #ffd98a;
+  --color-accent-fg: #0a0a24;
+}
+
+.haunt-shell.theme-newyear {
+  background:
+    radial-gradient(120% 60% at 50% -10%, #2a1f6b 0%, transparent 60%),
+    radial-gradient(70% 40% at 100% 0%, rgb(244 114 182 / 0.2), transparent 52%),
+    radial-gradient(50% 35% at 0% 0%, rgb(250 204 21 / 0.14), transparent 55%),
+    linear-gradient(180deg, #15123d 0%, #0a0a24 55%, #060617 100%);
+}
+
+.haunt-backdrop.theme-newyear,
+.theme-newyear .haunt-backdrop {
+  background:
+    radial-gradient(ellipse at 50% -4%, rgb(255 217 138 / 0.16), transparent 56%),
+    radial-gradient(ellipse at 10% 6%, rgb(244 114 182 / 0.18), transparent 50%),
+    radial-gradient(ellipse at 90% 8%, rgb(96 165 250 / 0.18), transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgb(196 181 253 / 0.18), transparent 60%);
+}
+
+.theme-newyear .haunt-fog-layer {
+  background:
+    radial-gradient(40% 70% at 12% 85%, rgb(139 92 246 / 0.26), transparent 70%),
+    radial-gradient(35% 60% at 38% 95%, rgb(244 114 182 / 0.14), transparent 70%),
+    radial-gradient(45% 75% at 62% 88%, rgb(96 165 250 / 0.2), transparent 70%),
+    radial-gradient(35% 60% at 88% 95%, rgb(250 204 21 / 0.1), transparent 70%);
+}
+
+.theme-newyear .haunt-mark::before {
+  background: radial-gradient(circle, rgb(255 236 190 / 0.7) 0%, rgb(244 114 182 / 0.3) 38%, rgb(139 92 246 / 0.16) 58%, transparent 72%);
+}
+
+.theme-newyear .haunt-mark .party-hat {
+  right: -10px;
+  bottom: -2px;
+  width: 23px;
+  height: 23px;
+  filter: drop-shadow(0 0 4px rgb(253 230 138 / 0.7));
+}
+
+.theme-newyear .top-banner {
+  background:
+    radial-gradient(60% 140% at 12% 50%, rgb(139 92 246 / 0.4), transparent 70%),
+    radial-gradient(50% 140% at 90% 50%, rgb(244 114 182 / 0.26), transparent 70%),
+    linear-gradient(90deg, #241a5c, #15123d 60%, #0a0a24);
+}
+
+.theme-newyear .top-banner .font-spooky,
+.theme-newyear .font-spooky.text-violet-100,
+.theme-newyear .font-spooky.text-violet-200 {
+  color: #f8f5ff;
+}
+
+.theme-newyear .seasonal-greeting {
+  color: #ffe2a0;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 10px rgb(255 200 90 / 0.55), 0 0 18px rgb(244 114 182 / 0.3);
+}
+
+.theme-newyear .bg-panel.rounded-panel::after,
+.theme-newyear .bg-panel.rounded-shell::after {
+  box-shadow:
+    0 0 0 1px rgb(196 181 253 / 0.32),
+    0 0 20px rgb(139 92 246 / 0.26),
+    inset 0 0 16px rgb(255 217 138 / 0.08);
+}
+
+.theme-newyear .featured-faucet {
+  border-color: rgb(253 230 138 / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(255 240 210 / 0.12),
+    0 12px 28px rgb(0 0 0 / 0.32);
+}
+
+.theme-newyear .featured-faucet::after {
+  box-shadow:
+    0 0 0 1px rgb(253 230 138 / 0.38),
+    0 0 22px rgb(244 114 182 / 0.22),
+    inset 0 0 16px rgb(255 217 138 / 0.12);
+}
+
+/* Claim button: deep violet with a thin gold rim; white label keeps contrast. */
+.theme-newyear .haunt-btn-frame > button {
+  background: linear-gradient(180deg, #7c3aed, #5b21b6);
+  box-shadow:
+    0 0 0 1px rgb(253 230 138 / 0.55),
+    0 8px 18px rgb(60 20 120 / 0.5),
+    inset 0 1px 0 rgb(255 240 230 / 0.3);
+}
+
+.theme-newyear .haunt-btn-frame > button:disabled {
+  box-shadow: none;
+}
+
+@keyframes newyear-haunt-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgb(253 230 138 / 0.5), 0 8px 18px rgb(60 20 120 / 0.5), inset 0 1px 0 rgb(255 240 230 / 0.3); }
+  50% { box-shadow: 0 0 0 1px rgb(255 224 140 / 0.85), 0 10px 24px rgb(244 114 182 / 0.4), inset 0 1px 0 rgb(255 240 230 / 0.4); }
+}
+
+.theme-newyear .haunt-btn-frame > button:not(:disabled) {
+  animation-name: newyear-haunt-glow;
+}
+
+.theme-newyear .ghost-card-wrap {
+  position: relative;
+}
+
+/* Tiny gold sparkle badge on the ghost card; does not cover a custom or Lab pfp. */
+.theme-newyear .ghost-card-wrap::after {
+  content: "";
+  position: absolute;
+  right: -0.15rem;
+  top: 0.15rem;
+  z-index: 4;
+  width: 1.2rem;
+  height: 1.2rem;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0.8c.5 3.6 2.6 5.7 6.2 6.2-3.6.5-5.7 2.6-6.2 6.2C7.5 9.6 5.4 7.5 1.8 7 5.4 6.5 7.5 4.4 8 .8z' fill='%23fde68a'/%3E%3Cpath d='M13.2 10.6c.2 1.3 1 2.1 2.3 2.3-1.3.2-2.1 1-2.3 2.3-.2-1.3-1-2.1-2.3-2.3 1.3-.2 2.1-1 2.3-2.3z' fill='%23f472b6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 0 3px rgb(253 230 138 / 0.7));
+}
+
+/* Fireworks in the upper part of the backdrop. */
+.nye-fireworks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 42%;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0.85;
+}
+
+.nye-burst {
+  animation: nye-burst 4.2s ease-out infinite;
+  transform-box: view-box;
+}
+
+@keyframes nye-burst {
+  0% { opacity: 0; transform: scale(0.2); }
+  12% { opacity: 1; transform: scale(0.75); }
+  45% { opacity: 0.9; transform: scale(1); }
+  75% { opacity: 0; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* Falling confetti. */
+.nye-confetti {
+  position: absolute;
+  top: -6%;
+  z-index: 0;
+  display: block;
+  opacity: 0.8;
+  pointer-events: none;
+  animation-name: nye-confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes nye-confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.9; }
+  50% { transform: translate3d(14px, 56vh, 0) rotate(360deg); }
+  100% { transform: translate3d(-10px, 112vh, 0) rotate(720deg); opacity: 0; }
+}
+
+/* Bunting of party flags along the bottom edge of the top banner. */
+.nye-bunting {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 22px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.nye-flag {
+  animation: nye-flag-glow 3s ease-in-out infinite;
+}
+
+@keyframes nye-flag-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nye-burst,
+  .nye-confetti,
+  .nye-flag {
+    animation: none;
+  }
+  .nye-burst { opacity: 0.85; }
+  .nye-confetti { top: 30%; opacity: 0.5; }
+  .theme-newyear .haunt-btn-frame > button:not(:disabled) {
+    animation: none;
+  }
+}
+
 /* Ghost Card page (shareable holiday persona). Classes prefixed persona-card-*
    so they never collide with the home hero .ghost-card-wrap. */
 .persona-card-page [data-testid="site-footer"] a {

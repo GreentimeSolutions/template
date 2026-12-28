@@ -68,6 +68,9 @@ function Gear({ theme, i }: { theme: ThemeId; i: number }) {
       <rect x="19" y="21" width="3" height="6" fill={i % 2 ? "#c81e3a" : "#1f8a4c"} />
       <SantaHat />
     </g>;
+    case "newyear": return <g>
+      <PartyHat />
+    </g>;
     case "spring": return <g>{[9, 13, 16, 19, 23].map((x, k) => <circle key={x} cx={x} cy={k % 2 ? 4 : 5} r="1.8" fill={["#ff8fc7", "#ffe066", "#b18cff", "#ff8fc7", "#8fe3b0"][k]} />)}</g>;
     case "summer": return <g><rect x="9" y="11.5" width="6" height="4" rx="1.5" fill="#111" /><rect x="17" y="11.5" width="6" height="4" rx="1.5" fill="#111" /><rect x="14" y="12.5" width="4" height="1" fill="#111" /><ellipse cx="16" cy="6" rx="12" ry="2" fill="#f5d48a" /><path d="M10 6c0-4 12-4 12 0z" fill="#f5d48a" /></g>;
     case "thanksgiving": return <g>
@@ -82,6 +85,18 @@ function Gear({ theme, i }: { theme: ThemeId; i: number }) {
     </g>;
     default: return null;
   }
+}
+
+/** Small party hat for background ghosts during the New Year look (viewBox 0 0 32 32). */
+function PartyHat() {
+  return (
+    <g>
+      <path d="M16 0.2 10.2 8.6h11.6z" fill="#8b5cf6" />
+      <path d="M12.6 5.2h6.8l1 1.5h-8.8z" fill="#f472b6" />
+      <path d="M14.4 2.6h3.2l1 1.5h-5.2z" fill="#facc15" />
+      <circle cx="16" cy="0.4" r="1.3" fill="#fde68a" />
+    </g>
+  );
 }
 
 /** Small Santa hat for background ghosts (viewBox 0 0 32 32). */
@@ -138,7 +153,8 @@ export function HauntedBackdrop() {
         <div className="haunt-fog-layer haunt-fog-layer-2" />
       </div>
       {theme === "thanksgiving" ? <ThanksgivingLeaves /> : null}
-      {theme === "winter" || theme === "christmas" ? <HolidaySnow /> : null}
+      {theme === "winter" || theme === "christmas" || theme === "newyear" ? <HolidaySnow /> : null}
+      {theme === "newyear" ? <NewYearFireworks /> : null}
     </div>
   );
 }
@@ -249,6 +265,103 @@ export function ChristmasLights() {
             <circle cx={x} cy={y + 6} r="6.5" fill={c} opacity="0.22" />
             <rect x={x - 1.3} y={y - 1} width="2.6" height="3" rx="0.6" fill="#2b5a3c" />
             <ellipse cx={x} cy={y + 6} rx="3" ry="4" fill={c} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+
+const FIREWORKS = [
+  { x: 52, y: 70, r: 30, color: "#facc15", delay: "0s" },
+  { x: 330, y: 96, r: 34, color: "#f472b6", delay: "-1.3s" },
+  { x: 196, y: 44, r: 24, color: "#60a5fa", delay: "-2.4s" },
+  { x: 112, y: 150, r: 20, color: "#a78bfa", delay: "-3.1s" },
+  { x: 292, y: 176, r: 22, color: "#34d399", delay: "-0.7s" },
+];
+
+const CONFETTI = [
+  { left: "4%", delay: "-1s", dur: "9s", w: 5, h: 9, color: "#facc15" },
+  { left: "11%", delay: "-5s", dur: "11s", w: 4, h: 8, color: "#f472b6" },
+  { left: "18%", delay: "-3s", dur: "10s", w: 5, h: 5, color: "#60a5fa" },
+  { left: "26%", delay: "-7s", dur: "12s", w: 4, h: 9, color: "#a78bfa" },
+  { left: "33%", delay: "-2s", dur: "9.5s", w: 5, h: 8, color: "#34d399" },
+  { left: "41%", delay: "-6s", dur: "11.5s", w: 4, h: 4, color: "#fb923c" },
+  { left: "48%", delay: "-4s", dur: "10.5s", w: 5, h: 9, color: "#f9a8d4" },
+  { left: "56%", delay: "-8s", dur: "9s", w: 4, h: 8, color: "#fde68a" },
+  { left: "63%", delay: "-1.5s", dur: "12s", w: 5, h: 5, color: "#93c5fd" },
+  { left: "71%", delay: "-5.5s", dur: "10s", w: 4, h: 9, color: "#facc15" },
+  { left: "78%", delay: "-3.5s", dur: "11s", w: 5, h: 8, color: "#f472b6" },
+  { left: "85%", delay: "-7.5s", dur: "9.5s", w: 4, h: 4, color: "#34d399" },
+  { left: "92%", delay: "-2.5s", dur: "10.5s", w: 5, h: 9, color: "#a78bfa" },
+  { left: "97%", delay: "-6.5s", dur: "12s", w: 4, h: 8, color: "#fb923c" },
+];
+
+function FireworkBurst({ x, y, r, color, delay }: { x: number; y: number; r: number; color: string; delay: string }) {
+  const rays = 12;
+  return (
+    <g className="nye-burst" style={{ animationDelay: delay, transformOrigin: `${x}px ${y}px` }}>
+      {Array.from({ length: rays }, (_, i) => {
+        const a = (Math.PI * 2 * i) / rays;
+        const x1 = x + Math.cos(a) * r * 0.35;
+        const y1 = y + Math.sin(a) * r * 0.35;
+        const x2 = x + Math.cos(a) * r;
+        const y2 = y + Math.sin(a) * r;
+        return (
+          <g key={i}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx={x2} cy={y2} r="1.7" fill={i % 2 ? "#fff7d6" : color} />
+          </g>
+        );
+      })}
+      <circle cx={x} cy={y} r="2.2" fill="#fff7d6" />
+    </g>
+  );
+}
+
+/** Fireworks bursts and falling confetti behind the content during the New Year look. */
+export function NewYearFireworks() {
+  return (
+    <>
+      <svg className="nye-fireworks" viewBox="0 0 390 240" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        {FIREWORKS.map((f) => <FireworkBurst key={`${f.x}-${f.y}`} {...f} />)}
+      </svg>
+      {CONFETTI.map((c, i) => (
+        <span
+          key={i}
+          className="nye-confetti"
+          style={{
+            left: c.left,
+            width: c.w,
+            height: c.h,
+            background: c.color,
+            animationDuration: c.dur,
+            animationDelay: c.delay,
+            borderRadius: c.w === c.h ? "50%" : "1px",
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+const BUNTING = ["#facc15", "#f472b6", "#60a5fa", "#a78bfa", "#34d399", "#fb923c"];
+
+/** Festive bunting of party flags with sparkles along the top edge of the banner. */
+export function NewYearBunting() {
+  const n = 13;
+  return (
+    <svg className="nye-bunting" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 4 Q 97 30 195 10 T 390 4" fill="none" stroke="#fde68a" strokeWidth="1.2" opacity="0.7" vectorEffect="non-scaling-stroke" />
+      {Array.from({ length: n }, (_, i) => {
+        const x = 15 + i * 30;
+        const t = x / 390;
+        const y = 4 + 20 * Math.sin(Math.PI * t) * (t < 0.5 ? 1 : 0.8) + 2;
+        const c = BUNTING[i % BUNTING.length];
+        return (
+          <g key={i} className="nye-flag" style={{ animationDelay: `${(i % 4) * -0.6}s` }}>
+            <path d={`M${x - 6} ${y} H${x + 6} L${x} ${y + 13} Z`} fill={c} opacity="0.9" />
           </g>
         );
       })}
@@ -390,6 +503,20 @@ export function SnowCap({ className }: { className?: string }) {
       <circle cx="8.2" cy="14.2" r="1.15" fill="#ffffff" />
       <circle cx="12" cy="13.1" r="1.35" fill="#ffffff" />
       <circle cx="15.6" cy="14.4" r="1.1" fill="#ffffff" />
+    </svg>
+  );
+}
+
+/** Small party hat badge for the header ghost during the New Year look. */
+export function PartyHatBadge({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path d="M12.6 1.2 4.2 19.4h16.6z" fill="#8b5cf6" />
+      <path d="M8.3 10.6h8.5l1.5 3.2H6.8z" fill="#f472b6" />
+      <path d="M10.6 5.6h4.2l1.4 3H9.2z" fill="#facc15" />
+      <circle cx="12.6" cy="1.8" r="1.9" fill="#fde68a" />
+      <path d="M3 19.2h18.2" stroke="#fde68a" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M21.4 3.2v3M19.9 4.7h3" stroke="#fde68a" strokeWidth="0.9" strokeLinecap="round" />
     </svg>
   );
 }

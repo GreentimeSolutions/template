@@ -23,6 +23,7 @@ import {
   ClaimCelebration,
   HauntedBackdrop,
   JackOLantern,
+  PartyHatBadge,
   PilgrimHat,
   SantaHatBadge,
   SnowCap,
@@ -95,6 +96,8 @@ function SealMark({ vanishing = false }: { vanishing?: boolean }) {
       <PilgrimHat className="jack pilgrim-hat" />
     ) : theme === "christmas" ? (
       <SantaHatBadge className="jack santa-hat" />
+    ) : theme === "newyear" ? (
+      <PartyHatBadge className="jack party-hat" />
     ) : theme === "winter" ? (
       <SnowCap className="jack snow-cap" />
     ) : (

@@ -12,7 +12,7 @@ export const THANKSGIVING_THEME_ON = false;
  * to false after the holidays to drop the festive default and greeting; the
  * Winter look stays in the picker without a greeting.
  */
-export const HOLIDAYS_THEME_ON = true;
+export const HOLIDAYS_THEME_ON = false;
 
 /**
  * Seasonal Christmas look. Extends the Winter visual with a Santa hat, festive
@@ -21,9 +21,18 @@ export const HOLIDAYS_THEME_ON = true;
  * Holidays look (whatever HOLIDAYS_THEME_ON says); stored "christmas" picks
  * then fall back to the current default.
  */
-export const CHRISTMAS_THEME_ON = true;
+export const CHRISTMAS_THEME_ON = false;
 
-export type ThemeId = "ghost" | "thanksgiving" | "christmas" | "autumn" | "winter" | "spring" | "summer";
+/**
+ * Seasonal New Year look. Extends the Winter visual with a party hat, fireworks,
+ * confetti and sparkle accents and a "Happy New Year" greeting, and becomes
+ * the default look. After New Year's, flip NEWYEAR_THEME_ON to false to rotate
+ * back to plain Winter; stored "newyear" picks then fall back to the current
+ * default.
+ */
+export const NEWYEAR_THEME_ON = true;
+
+export type ThemeId = "ghost" | "thanksgiving" | "christmas" | "newyear" | "autumn" | "winter" | "spring" | "summer";
 
 /** Visual look plus an optional seasonal greeting. Add or change a greeting here when the season changes. */
 export type ThemeDef = {
@@ -55,6 +64,13 @@ const CHRISTMAS_THEME: ThemeDef = {
   greeting: "Merry Christmas",
 };
 
+const NEWYEAR_THEME: ThemeDef = {
+  id: "newyear",
+  label: "New Year",
+  icon: "🎆",
+  greeting: "Happy New Year 2027",
+};
+
 function seasonalThemes(): ThemeDef[] {
   let themes = CORE_THEMES.map((t) =>
     // While Christmas is on, Winter is plain Winter (no Holidays label or greeting).
@@ -63,6 +79,7 @@ function seasonalThemes(): ThemeDef[] {
       : t,
   );
   if (CHRISTMAS_THEME_ON) themes = [themes[0], CHRISTMAS_THEME, ...themes.slice(1)];
+  if (NEWYEAR_THEME_ON) themes = [themes[0], NEWYEAR_THEME, ...themes.slice(1)];
   return THANKSGIVING_THEME_ON
     ? [themes[0], THANKSGIVING_THEME, ...themes.slice(1)]
     : themes;
@@ -81,7 +98,9 @@ export function themeGreeting(id: ThemeId): string | null {
 
 export const THEME_KEY = "youcog:theme";
 const EVT = "youcog:theme";
-export const DEFAULT_THEME: ThemeId = CHRISTMAS_THEME_ON
+export const DEFAULT_THEME: ThemeId = NEWYEAR_THEME_ON
+  ? "newyear"
+  : CHRISTMAS_THEME_ON
   ? "christmas"
   : HOLIDAYS_THEME_ON
   ? "winter"
@@ -95,6 +114,7 @@ export const isTheme = (v: unknown): v is ThemeId => THEMES.some((t) => t.id ===
 export function resolveTheme(v: unknown): ThemeId {
   if (v === "thanksgiving" && !THANKSGIVING_THEME_ON) return DEFAULT_THEME;
   if (v === "christmas" && !CHRISTMAS_THEME_ON) return DEFAULT_THEME;
+  if (v === "newyear" && !NEWYEAR_THEME_ON) return DEFAULT_THEME;
   return isTheme(v) ? v : DEFAULT_THEME;
 }
 
@@ -120,7 +140,7 @@ export function setTheme(t: ThemeId) {
 export function applyThemeClass(theme: ThemeId) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
-  for (const id of ["ghost", "thanksgiving", "christmas", "autumn", "winter", "spring", "summer"]) {
+  for (const id of ["ghost", "thanksgiving", "christmas", "newyear", "autumn", "winter", "spring", "summer"]) {
     root.classList.toggle(`theme-${id}`, id === theme);
   }
   root.dataset.theme = theme;
